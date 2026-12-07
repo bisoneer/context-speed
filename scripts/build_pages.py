@@ -1,0 +1,149 @@
+"""Build one page per model and GPU from data/context-speed.csv.
+
+Run from the repo root: python3 scripts/build_pages.py
+Pages are written to pages/. Each page leads with the deepest prompt.
+"""
+import csv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LB = "https://github.com/jbrck/local-benchmarks/blob/main/"
+
+GPU_3090 = "RTX 3090 24 GB (300 W cap)"
+GPU_3080 = "2× RTX 3080 20 GB (modded, 275 W cap)"
+
+PAGES = [
+    {
+        "slug": "qwen4-35b-a3b-fitq-rtx-3090",
+        "title": "Qwen4-35B-A3B, FITQ 3.20 bpw on RTX 3090",
+        "gpu": GPU_3090,
+        "quality": "Speed only, no battery run on this build. The scored Qwen4 results are the llama.cpp build on the 3080 pair: "
+                   f"[Qwen4-35B-A3B UD-Q4_K_XL]({LB}models/qwen4-35b-a3b-ud-q4kxl.md).",
+        "results": f"{LB}hardware/rtx-3090/test/test_context-depth-speed.md#results-qwen4-35b-a3b-fitq-320-bpw-tensorfold",
+        "runs": [{
+            "run": "qwen4-35b-a3b-fitq-3.20-dflash2-512k",
+            "label": "524K window",
+            "setup": "TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`), FITQ 3.20 bpw, 524,288 context, DFlash2 drafter, int8 KV, 0.25 GiB prompt cache, one stream. 13.9 GiB of weights on the GPU and a 20.5 GB embedding table in host RAM.",
+            "notes": "This run used a different filler and prompt from the stock leg, because the stock leg gave invalid trials on this model (see the README caveats and [METHOD.md](../METHOD.md)). Four trials per depth. All 56 trials were valid. The server took every rung its window allows, so 507K is the window, not the limit.",
+            "raw": "qwen4-35b-a3b-fitq-3.20-dflash2-512k.json",
+        }],
+    },
+    {
+        "slug": "inkling-2-mini-fitq-rtx-3090",
+        "title": "Inkling 2 Mini, FITQ 2.89 bpw on RTX 3090",
+        "gpu": GPU_3090,
+        "quality": f"Good coder, loops often. [Full results]({LB}models/inkling-2-mini-fitq.md).",
+        "runs": [{
+            "run": "inkling-2-mini-fitq-256k",
+            "label": "256K window",
+            "setup": "TensorFold `420bd93-sm86`, FITQ 2.89 bpw, 262,144 context, DFlash2 drafter, int8 KV.",
+            "notes": "The server took every rung its window allows, so 253K is the window, not the limit. Two trials per depth.",
+            "raw": "inkling-2-mini-fitq-256k.json",
+        }],
+    },
+    {
+        "slug": "inkling-2-mini-maya-rtx-3090",
+        "title": "Inkling 2 Mini, UD-Q4_K_XL on Project Maya, RTX 3090",
+        "gpu": GPU_3090,
+        "quality": f"Good coder, tool-gate fail. [Full results]({LB}models/inkling-2-mini-maya.md).",
+        "runs": [
+            {
+                "run": "inkling-2-mini-maya-1m",
+                "label": "1M window",
+                "setup": "Project Maya v1.1.75 (`maya-ik2`), UD-Q4_K_XL, 1,048,576 context, drafter on. KV type not recorded.",
+                "notes": "Decode falls from 89.5 tok/s to 6.5 at the top. Cause not confirmed. GPU memory use was about the same as on the 240K window, so part of the cache likely spills to system RAM. Two trials per depth.",
+                "raw": "inkling-2-mini-maya-1m.json",
+            },
+            {
+                "run": "inkling-2-mini-maya-240k",
+                "label": "240K window",
+                "setup": "Project Maya v1.1.75 (`maya-ik2`), UD-Q4_K_XL, 245,760 context, drafter on. KV type not recorded.",
+                "notes": "Two trials per depth. Same model and card as the 1M run, so the gap between the two is the cost of the larger window.",
+                "raw": "inkling-2-mini-maya-240k.json",
+            },
+        ],
+    },
+    {
+        "slug": "qwen3.8-flash-next-rtx-3080-pair",
+        "title": "Qwen3.8-Flash-Next, IQ3_XXS (GSQ-RCO) on 2× RTX 3080 20 GB",
+        "gpu": GPU_3080,
+        "quality": f"Strong reasoning, weak IFBench. [Full results]({LB}models/qwen3.8-flash-next-gsq-rco.md).",
+        "runs": [{
+            "run": "qwen3.8-flash-next-iq3xxs-131k",
+            "label": "131K window",
+            "setup": "Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile, IQ3_XXS (GSQ-RCO) 75.8 GB pack, 131,072 context, DFlash2 (`--spec 6`, `--draft-conf 0.35`), int8 KV with 32,768 resident, layer split auto. Runner at `local-model-battery` commit `b9f8814`, run 2026-12-07.",
+            "notes": "One trial overshot the 131,072 window by 444 tokens and the server refused it, so the climb ended one rung early and bisected below. Depths past 66K are one trial each. Prefill and time to first token are filled through 32K only, because a prefix cache answered the deeper prompts.",
+            "raw": "qwen3.8-flash-next-iq3xxs-131k.json",
+        }],
+    },
+    {
+        "slug": "qwen4-35b-a3b-llamacpp-rtx-3080-pair",
+        "title": "Qwen4-35B-A3B, UD-Q4_K_XL on llama.cpp, 2× RTX 3080 20 GB",
+        "gpu": GPU_3080,
+        "quality": f"Top coder, weak formatting. [Full results]({LB}models/qwen4-35b-a3b-ud-q4kxl.md).",
+        "runs": [{
+            "run": "qwen4-35b-a3b-131k",
+            "label": "131K window",
+            "setup": "llama.cpp (`qwen4exp` architecture, commit `59b7165`), UD-Q4_K_XL, 131,072 context, no drafter, q8_0 KV, flash attention, 4 slots unified, layer split `-ts 1,1`.",
+            "notes": "No raw JSON was archived for this run. The numbers come from its local-benchmarks page. Prefill and time to first token are not reported, because the prefix cache answered most of each prompt past 32K.",
+            "raw": None,
+        }],
+    },
+]
+
+
+def num(x):
+    return float(x) if x not in ("", None) else None
+
+
+def fmt(x, nd=1):
+    return "n/a" if x is None else f"{x:,.{nd}f}"
+
+
+def table(rows):
+    out = ["| Prompt tokens | Decode tok/s | Of shortest rung | Prefill tok/s | Time to first token |",
+           "|---|---|---|---|---|"]
+    for r in sorted(rows, key=lambda r: -int(r["prompt_tokens"] or 0)):
+        pt = int(r["prompt_tokens"]) if r["prompt_tokens"] else None
+        if pt is None or r["decode_tps"] == "":
+            continue
+        ret = num(r["retention"])
+        ttft = num(r["ttft_s"])
+        out.append(
+            f"| {pt:,} | {fmt(num(r['decode_tps']))} | {'n/a' if ret is None else f'{ret*100:.0f}%'} "
+            f"| {fmt(num(r['prefill_tps']), 0)} | {'n/a' if ttft is None else f'{ttft:,.1f} s'} |")
+    return "\n".join(out)
+
+
+def main():
+    data = list(csv.DictReader(open(ROOT / "data" / "context-speed.csv", newline="")))
+    (ROOT / "pages").mkdir(exist_ok=True)
+    for pg in PAGES:
+        lines = [f"# {pg['title']}", "", f"**GPU:** {pg['gpu']}", ""]
+        heads = []
+        for run in pg["runs"]:
+            prose = [r for r in data if r["run"] == run["run"] and r["task"] == "prose" and r["decode_tps"]]
+            top = max(prose, key=lambda r: int(r["prompt_tokens"]))
+            heads.append(f"{run['label']}: {fmt(num(top['decode_tps']))} tok/s at {int(top['prompt_tokens']):,} tokens "
+                         f"({(num(top['retention']) or 0)*100:.0f}% of its shortest-prompt rate)")
+        lines += ["Decode at the longest prompt, prose task.", ""] + [f"- {h}" for h in heads] + [""]
+        for run in pg["runs"]:
+            lines += [f"## {run['label']}", "", "### Prose task, longest prompt first", "",
+                      table([r for r in data if r["run"] == run["run"] and r["task"] == "prose"]), ""]
+            copy = [r for r in data if r["run"] == run["run"] and r["task"] == "copy" and r["decode_tps"]]
+            if copy:
+                lines += ["### Copy task, longest prompt first", "",
+                          "The copy task asks the model to repeat a passage from the prompt, so a drafter can lift text from context. "
+                          "Its decode rate is higher than prose and is not comparable to it. Use the prose table for comparisons.", "",
+                          table(copy), ""]
+            lines += ["### Setup", "", run["setup"], "", run["notes"], ""]
+            if run["raw"]:
+                lines += [f"Raw result: [data/raw/{run['raw']}](../data/raw/{run['raw']})", ""]
+        lines += ["## Quality", "", pg["quality"], ""]
+        lines += ["---", "", "[Back to the ranking](../README.md) | [Test method](../METHOD.md)", ""]
+        (ROOT / "pages" / f"{pg['slug']}.md").write_text("\n".join(lines))
+        print("wrote", pg["slug"])
+
+
+if __name__ == "__main__":
+    main()

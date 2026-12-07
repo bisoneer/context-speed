@@ -6,58 +6,60 @@ Every model here ran the `ctxspeed` leg of [jbrck/local-model-battery](https://g
 
 ## Ranking
 
-One table per GPU, because the GPU decides most of the number. Each is ranked by decode tok/s at 32K tokens, prose task. 32K is the one depth every run reached, so it is the like-for-like column. Rank only compares rows inside a table.
+One table per GPU, because the GPU decides most of the number. Each table is ranked by decode tok/s at the longest prompt every model in it reached (prose task, higher is better), and leads with that column. Rank only compares rows inside a table. Click a model for its page with every depth.
 
-Retention (in parentheses) is decode at the deepest rung over decode at the shallowest rung.
+Percentages are decode at that prompt over decode at the shortest prompt.
 
 ### RTX 3090 24 GB (300 W cap)
 
-| Rank | Model | Config | Decode @ 512 | Decode @ 32K | Decode @ deepest | Deepest prompt | Quality |
-|---|---|---|---|---|---|---|---|
-| **1** | **Inkling 2 Mini** | FITQ 2.89 bpw, TensorFold, 256K window, DFlash2 drafter | 185.5 | **177.8** | 129.1 (70%) | 253,580 | Good coder, loops often. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
-| 2 | Qwen4-35B-A3B | FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler | 186.6 | 171.2 | 147.2 (79%) | 516,986 | Speed only, no battery. [Results](https://github.com/jbrck/local-benchmarks/blob/main/hardware/rtx-3090/test/test_context-depth-speed.md#results-qwen4-35b-a3b-fitq-320-bpw-tensorfold) |
-| 3 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 240K window, drafter on | 123.6 | 110.3 | 74.6 (60%) | 237,154 | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
-| 4 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 1M window, drafter on | 89.5 | 83.2 | 6.5 (7%) | 1,015,652 | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
+Ranked at 131K tokens, the deepest rung all four runs share.
+
+| Rank | Model | Config | Decode @ 131K | Deepest prompt | Decode @ deepest | Quality |
+|---|---|---|---|---|---|---|
+| **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3090.md)** | FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler | **163.1** | 516,986 | 147.2 (79%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3090.md) |
+| 2 | [Inkling 2 Mini](pages/inkling-2-mini-fitq-rtx-3090.md) | FITQ 2.89 bpw, TensorFold, 256K window, DFlash2 drafter | 153.3 | 253,580 | 129.1 (70%) | Good coder, loops often. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
+| 3 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 240K window, drafter on | 89.4 | 237,154 | 74.6 (60%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
+| 4 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 1M window, drafter on | 57.8 | 1,015,652 | 6.5 (7%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
 
 ### 2× RTX 3080 20 GB (modded, 275 W cap)
 
-| Rank | Model | Config | Decode @ 512 | Decode @ 32K | Decode @ deepest | Deepest prompt | Quality |
-|---|---|---|---|---|---|---|---|
-| **1** | **Qwen3.8-Flash-Next** | IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2 drafter | 108.2 | **104.1** | 97.1 (90%) | 114,800 | Strong reasoning, weak IFBench. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen3.8-flash-next-gsq-rco.md) |
-| 2 | Qwen4-35B-A3B | UD-Q4_K_XL, llama.cpp, 131K window, no drafter, layer split | 103.3 | 81.5 | 54.8 (53%) | 114,792 | Top coder, weak formatting. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
+Ranked at about 115K tokens, the deepest prompt both runs reached. Both stopped at a 131K window.
 
-Translation: on the 3090, Inkling FITQ is the fastest at every depth up to its 253K ceiling and holds 70% of its short-prompt speed there. Qwen4 on FITQ is the surprise: 171 tok/s at 32K, within 4% of Inkling, and it is the only run that reached half a million tokens, where it still decodes 147 tok/s (79% of its 512 rate). It did that on a modified filler, so read it as the same hardware and a different prompt (see the caveats). Maya at 1M shows what the bigger window costs on the same card: slower everywhere, 6.5 tok/s at the top. Cause not confirmed. GPU memory use was about the same on both windows, so part of the cache likely spills to system RAM. On the 3080 pair, Flash-Next is the flattest curve in the repo: 108 tok/s at 512 tokens and 97 at 115K (90%), with a 125B-parameter MoE on two 20 GB cards. Qwen4 on llama.cpp starts at 103 tok/s and has the best HumanEval+ and MMLU of the group, but it is the slowest row at 32K. The FITQ build of the same model on the 3090 decodes 2.1 times faster there (171 against 81.5, different card, engine and drafter).
+| Rank | Model | Config | Decode @ 115K | Deepest prompt | Quality |
+|---|---|---|---|---|---|
+| **1** | **[Qwen3.8-Flash-Next](pages/qwen3.8-flash-next-rtx-3080-pair.md)** | IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2 drafter | **97.1 (90%)** | 114,800 | Strong reasoning, weak IFBench. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen3.8-flash-next-gsq-rco.md) |
+| 2 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-llamacpp-rtx-3080-pair.md) | UD-Q4_K_XL, llama.cpp, 131K window, no drafter, layer split | 54.8 (53%) | 114,792 | Top coder, weak formatting. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
 
-### Depth curves (prose task, median of valid trials)
+Translation: on the 3090, Qwen4 on FITQ leads at 131K (163 tok/s) and is the only run that went to half a million tokens, where it still decodes 147 tok/s (79%). It did that on a modified filler, so read it as the same card and a different prompt (see the caveats). Inkling FITQ is second at 131K and holds 70% of its rate at 253K. Maya on the 1M window shows what a bigger window costs on the same card: 58 tok/s at 131K, 28 at 262K, 6.5 at 1M. Cause not confirmed. GPU memory use was about the same on both windows, so part of the cache likely spills to system RAM. On the 3080 pair, Flash-Next is nearly flat out to 115K (97 tok/s) while Qwen4 on llama.cpp drops to 55. That gap is partly the drafter, which Qwen4 does not have there.
 
-All values are decode tok/s.
+### Depth curves, longest prompt first (prose task)
+
+All values are decode tok/s. Prompt tokens are what the server counted. Shorter prompts are on each model's page and in [data/context-speed.csv](data/context-speed.csv), which also has prefill and time to first token.
 
 #### RTX 3090 24 GB
 
-| Depth (tokens) | Inkling FITQ 256K | Qwen4 FITQ 524K | Inkling Maya 240K | Inkling Maya 1M |
+| Depth (tokens) | Qwen4 FITQ 524K | Inkling FITQ 256K | Inkling Maya 240K | Inkling Maya 1M |
 |---|---|---|---|---|
-| 512 | 185.5 | 186.6 | 123.6 | 89.5 |
-| 8,192 | 186.8 | 169.4 | 119.5 | 87.6 |
-| 32,768 | 177.8 | 171.2 | 110.3 | 83.2 |
-| 65,536 | 174.3 | 171.5 | 101.8 | 77.9 |
-| 131,072 | 153.3 | 163.1 | 89.4 | 57.8 |
-| ~237K to 253K | 129.1 | n/a | 74.6 | n/a |
-| 262,144 | n/a | 158.6 | n/a | 28.2 |
-| ~507K to 524K | n/a | 147.2 | n/a | 15.6 |
-| 1,016,057 | n/a | n/a | n/a | 6.5 |
+| ~1M (1,015,652) | n/a | n/a | n/a | 6.5 |
+| ~507K to 524K | 147.2 | n/a | n/a | 15.6 |
+| 262,144 | 158.6 | n/a | n/a | 28.2 |
+| ~237K to 253K | n/a | 129.1 | 74.6 | n/a |
+| 131,072 | 163.1 | 153.3 | 89.4 | 57.8 |
 
 #### 2× RTX 3080 20 GB (modded)
 
 | Depth (tokens) | Flash-Next 131K | Qwen4 llama.cpp 131K |
 |---|---|---|
-| 512 | 108.2 (539) | 103.3 (544) |
-| 8,192 | 103.3 (7,672) | 97.4 (7,665) |
-| 32,768 | 104.1 (32,467) | 81.5 (32,468) |
-| 65,536 | 97.4 (66,650) | 64.5 (66,652) |
+| ~115K | 97.1 (114,800) | 54.8 (114,792) |
+| ~111K | 95.8 (111,342) | 55.3 (111,337) |
+| ~107K | 94.8 (106,926) | 56.4 (106,923) |
+| ~100K | 95.4 (100,528) | 57.9 (100,523) |
+| ~87K | 94.5 (86,849) | 61.5 (86,840) |
+| ~66K | 97.4 (66,650) | 64.5 (66,652) |
 
-Cells on the 3080 pair show the prompt tokens the server counted in parentheses, because both landed under their rung target. Flash-Next's curve past 66K ran 94.5 at 86,849, 95.4 at 100,528, 94.8 at 106,926, 95.8 at 111,342 and 97.1 at 114,800 (one trial each, so a band, not a climb). Qwen4 (llama.cpp)'s shallowest rung landed at 544. Past 66K its curve ran 61.5 at 86,840, 57.9 at 100,523, 56.4 at 106,923, 55.3 at 111,337 and 54.8 at 114,792.
+Both 3080 runs landed under their rung targets, so the counted prompt tokens are in parentheses. Flash-Next's points past 66K are one trial each, so read them as a band, not a climb.
 
-Prefill and time to first token per depth: [data/context-speed.csv](data/context-speed.csv). Qwen4 on llama.cpp has none: past 32K the prefix cache answered most of the prompt, so its prefill figures are not cold. Qwen4 FITQ has them at every depth (the prompt cache was 0.25 GiB and time to first token scaled with depth, so they are cold). Flash-Next's prefill and time to first token are filled through 32K only, for the same reason (the copy task logged 9,194 tok/s at 126,634 tokens).
+Prefill and time to first token: Qwen4 on FITQ has them at every depth and they are cold (the prompt cache was 0.25 GiB and time to first token scaled with depth). Qwen4 on llama.cpp has none, because its prefix cache answered most of each prompt past 32K. Flash-Next's are filled through 32K only, for the same reason.
 
 ## What this does and does not tell you
 
@@ -71,10 +73,11 @@ Prefill and time to first token per depth: [data/context-speed.csv](data/context
 
 ## Files
 
+- [pages/](pages/): one page per model and GPU, longest prompt first. Rebuilt from the CSV by [scripts/build_pages.py](scripts/build_pages.py).
 - [Depth-test detail for the 3090 runs](https://github.com/jbrck/local-benchmarks/blob/main/hardware/rtx-3090/test/test_context-depth-speed.md) in local-benchmarks.
 - [METHOD.md](METHOD.md): how the test runs, the prompts verbatim, how a trial counts, how to reproduce it.
 - [data/context-speed.csv](data/context-speed.csv): every depth for every run (decode, prefill, time to first token, retention, copy ratio).
-- [data/raw/](data/raw/): the leg's result JSON for the three 3090 runs and the Flash-Next run, per-trial rows included. Qwen4's raw JSON was not archived, so its rows come from the model page.
+- [data/raw/](data/raw/): the leg's result JSON for the four 3090 runs and the Flash-Next run, per-trial rows included. The raw JSON for Qwen4 on llama.cpp was not archived, so its rows come from the model page.
 
 ## License
 
