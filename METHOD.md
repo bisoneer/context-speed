@@ -54,7 +54,7 @@ The answer is already in context, so a drafter can gain a lot. The numbers swing
 The runner measures, it does not trust a tokenizer.
 
 1. **Wrapper cost.** It sends the prompt template with no filler and reads the server's prompt token count. That is the fixed cost of the chat template plus task text (68 to 70 tokens for prose, 47 to 49 for copy on these runs).
-2. **Characters per token.** It sends a 16,000-character slice and reads the count (3.09 characters per token on this corpus).
+2. **Characters per token.** It sends a 16,000-character slice and reads the count (3.09 characters per token on this corpus with the Inkling tokenizer, 3.39 with Flash-Next's).
 3. **Fill to depth.** Filler characters = (depth − wrapper) × chars per token.
 4. **Resize once.** If the server counts a prompt more than 10% off its target, the runner rescales and resends once, then keeps the correction for that depth's later trials.
 
@@ -120,6 +120,7 @@ Output: `<output-dir>/ctxspeed.result.json` with `per_trial` (every request), `p
 | Inkling 2 Mini Maya 240K | Project Maya v1.1.75 (`maya-ik2`) | UD-Q4_K_XL | 245,760 | on | not recorded | same |
 | Inkling 2 Mini Maya 1M | Project Maya v1.1.75 (`maya-ik2`) | UD-Q4_K_XL | 1,048,576 | on | not recorded | same |
 | Qwen4-35B-A3B | llama.cpp (`qwen4exp` architecture, commit `59b7165`) | UD-Q4_K_XL | 131,072 | none | q8_0, flash attention, 4 slots unified | 2× modded RTX 3080 20 GB, 275 W cap, layer split `-ts 1,1`, 2× Xeon Gold 6138, 262 GiB, Ubuntu 26.04 |
+| Qwen3.8-Flash-Next | Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile | IQ3_XXS (GSQ-RCO), 75.8 GB pack | 131,072 | DFlash2 (`--spec 6`, `--draft-conf 0.35`) | int8, 32,768 resident | 2× modded RTX 3080 20 GB, 275 W cap, layer split auto, same box as the Qwen4 row. Runner at `local-model-battery` commit `b9f8814`, run 2026-12-07 |
 
 ## Known limits of the method
 

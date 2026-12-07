@@ -48,3 +48,17 @@ qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 308
 qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,106923,,,56.4,0.546,,,
 qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,111337,,,55.3,0.535,,,
 qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,114792,,,54.8,0.53,,,
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,512,539,1,2,108.2,1.0,361.5,1.5,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,8192,7672,2,2,103.3,0.955,1627.7,4.7,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,32768,32467,2,2,104.1,0.962,2650.4,12.3,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,65536,66650,2,2,97.4,0.9,,,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,95810,86849,1,1,94.5,0.873,,,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,110947,100528,1,1,95.4,0.882,,,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,118515,106926,1,1,94.8,0.876,,,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,122299,111342,1,1,95.8,0.885,,,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,126084,114800,1,1,97.1,0.897,,,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,512,503,2,2,187.3,1.0,341.3,1.5,1.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,8192,7892,2,2,199.4,1.065,1616.3,4.9,1.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,32768,,0,2,,,,,
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,65536,67782,1,2,187.0,0.998,,,1.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,126084,126634,1,1,155.2,0.829,,,1.0
