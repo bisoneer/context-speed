@@ -63,6 +63,19 @@ PAGES = [
         }],
     },
     {
+        "slug": "lfm2.5-24b-a2b-rtx-3090",
+        "title": "LFM2.5-24B-A2B, Q4_K_M on RTX 3090",
+        "gpu": GPU_3090,
+        "quality": f"Fast, best IFEval, weak knowledge. [Full results]({LB}models/lfm2.5-24b-a2b.md).",
+        "runs": [{
+            "run": "lfm2.5-24b-a2b-131k",
+            "label": "131K window",
+            "setup": "llama.cpp build 11670 (`b76b13379`), Q4_K_M GGUF (14.5 GB), 131,072 context (the model's native window), flash attention on, no drafter, prompt cache off, one slot, thinking off, temperature 0. Stock `ctxspeed` leg (seed 42, cap 1,024), two trials per depth.",
+            "notes": "The server took every rung its window allows, so 117K is the window, not the limit. Prefill is cold at every rung. 19 of 20 trials were valid (one 512-token copy trial missed the target length).",
+            "raw": "lfm2.5-24b-a2b-131k.json",
+        }],
+    },
+    {
         "slug": "inkling-2-mini-maya-rtx-3090",
         "title": "Inkling 2 Mini, UD-Q4_K_XL on Project Maya, RTX 3090",
         "gpu": GPU_3090,
