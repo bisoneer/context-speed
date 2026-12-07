@@ -8,12 +8,12 @@ Every model here ran the `ctxspeed` leg of [jbrck/local-model-battery](https://g
 
 Ranked by decode tok/s at 32K tokens, prose task. 32K is the one depth every run reached, so it is the like-for-like column.
 
-| Rank | Model | Config | Hardware | Decode @ 512 | Decode @ 32K | Decode @ deepest | Deepest prompt | Quality summary |
+| Rank | Model | Config | GPU | Decode @ 512 | Decode @ 32K | Decode @ deepest | Deepest prompt | Quality summary |
 |---|---|---|---|---|---|---|---|---|
-| **1** | **Inkling 2 Mini** | FITQ 2.89 bpw, TensorFold, 256K window, DFlash2 drafter | RTX 3090 24 GB | 185.5 | **177.8** | 129.1 (70%) | 253,580 | Good coder (HumanEval+ 92.7%), strong math (MATH-500 93.0% regraded), weak knowledge (MMLU 75.4%). Loops on hard problems: 334 answers hit the 8,192-token cap. HermesAgent-20 15/20. |
-| 2 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 240K window, drafter on | RTX 3090 24 GB | 123.6 | 110.3 | 74.6 (60%) | 237,154 | Same model as #1 on a different engine. HumanEval+ 92.7%, MATH-500 95.6% regraded, MMLU 76.2%. Fewer cap hits than FITQ but still loops on GPQA (77 of 198 capped). Tool safety gate failed. HermesAgent-20 14/20. |
-| 3 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 1M window, drafter on | RTX 3090 24 GB | 89.5 | 83.2 | 6.5 (7%) | 1,015,652 | Same weights and engine as #2, so the same quality. The 1M window costs 23 to 35% of decode at every depth both runs reached, and the 1M prompt takes 41 minutes to first token. |
-| 4 | Qwen4-35B-A3B | UD-Q4_K_XL, llama.cpp, 131K window, no drafter | 2× RTX 3080 20 GB (modded), layer split | 103.3 | 81.5 | 54.8 (53%) | 114,792 | Highest HumanEval+ and MMLU of the four: HumanEval+ 97.0%, MATH-500 94.0% (tolerant reader), MMLU 86.4%, GPQA-D 91.1% on 158 scored (40 capped), tool-eval 88. Weak on strict formatting (IFBench 42.3% strict). Safety gate miss in tool-eval. HermesAgent-20 14/20 pass@1. |
+| **1** | **Inkling 2 Mini** | FITQ 2.89 bpw, TensorFold, 256K window, DFlash2 drafter | RTX 3090 24 GB (300 W cap) | 185.5 | **177.8** | 129.1 (70%) | 253,580 | Good coder (HumanEval+ 92.7%), strong math (MATH-500 93.0% regraded), weak knowledge (MMLU 75.4%). Loops on hard problems: 334 answers hit the 8,192-token cap. HermesAgent-20 15/20. |
+| 2 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 240K window, drafter on | RTX 3090 24 GB (300 W cap) | 123.6 | 110.3 | 74.6 (60%) | 237,154 | Same model as #1 on a different engine. HumanEval+ 92.7%, MATH-500 95.6% regraded, MMLU 76.2%. Fewer cap hits than FITQ but still loops on GPQA (77 of 198 capped). Tool safety gate failed. HermesAgent-20 14/20. |
+| 3 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 1M window, drafter on | RTX 3090 24 GB (300 W cap) | 89.5 | 83.2 | 6.5 (7%) | 1,015,652 | Same weights and engine as #2, so the same quality. The 1M window costs 23 to 35% of decode at every depth both runs reached, and the 1M prompt takes 41 minutes to first token. |
+| 4 | Qwen4-35B-A3B | UD-Q4_K_XL, llama.cpp, 131K window, no drafter | 2× RTX 3080 20 GB (modded), layer split, 275 W cap | 103.3 | 81.5 | 54.8 (53%) | 114,792 | Highest HumanEval+ and MMLU of the four: HumanEval+ 97.0%, MATH-500 94.0% (tolerant reader), MMLU 86.4%, GPQA-D 91.1% on 158 scored (40 capped), tool-eval 88. Weak on strict formatting (IFBench 42.3% strict). Safety gate miss in tool-eval. HermesAgent-20 14/20 pass@1. |
 
 Retention is decode at the deepest rung over decode at the shallowest rung.
 
@@ -23,6 +23,7 @@ Translation: FITQ is the fastest at every depth it ran and holds 70% of its shor
 
 | Depth (tokens) | FITQ 256K | Maya 240K | Maya 1M | Qwen4 131K |
 |---|---|---|---|---|
+| GPU | RTX 3090 | RTX 3090 | RTX 3090 | 2× RTX 3080 20 GB |
 | 512 | 185.5 | 123.6 | 89.5 | 103.3 (544) |
 | 8,192 | 186.8 | 119.5 | 87.6 | 97.4 (7,665) |
 | 32,768 | 177.8 | 110.3 | 83.2 | 81.5 (32,468) |
