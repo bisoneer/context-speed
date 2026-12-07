@@ -8,12 +8,12 @@ Every model here ran the `ctxspeed` leg of [jbrck/local-model-battery](https://g
 
 Ranked by decode tok/s at 32K tokens, prose task. 32K is the one depth every run reached, so it is the like-for-like column.
 
-| Rank | Model | Config | GPU | Decode @ 512 | Decode @ 32K | Decode @ deepest | Deepest prompt | Quality summary |
+| Rank | Model | Config | GPU | Decode @ 512 | Decode @ 32K | Decode @ deepest | Deepest prompt | Quality |
 |---|---|---|---|---|---|---|---|---|
-| **1** | **Inkling 2 Mini** | FITQ 2.89 bpw, TensorFold, 256K window, DFlash2 drafter | RTX 3090 24 GB (300 W cap) | 185.5 | **177.8** | 129.1 (70%) | 253,580 | Good coder (HumanEval+ 92.7%), strong math (MATH-500 93.0% regraded), weak knowledge (MMLU 75.4%). Loops on hard problems: 334 answers hit the 8,192-token cap. HermesAgent-20 15/20. |
-| 2 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 240K window, drafter on | RTX 3090 24 GB (300 W cap) | 123.6 | 110.3 | 74.6 (60%) | 237,154 | Same model as #1 on a different engine. HumanEval+ 92.7%, MATH-500 95.6% regraded, MMLU 76.2%. Fewer cap hits than FITQ but still loops on GPQA (77 of 198 capped). Tool safety gate failed. HermesAgent-20 14/20. |
-| 3 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 1M window, drafter on | RTX 3090 24 GB (300 W cap) | 89.5 | 83.2 | 6.5 (7%) | 1,015,652 | Same weights and engine as #2, so the same quality. The 1M window costs 23 to 35% of decode at every depth both runs reached, and the 1M prompt takes 41 minutes to first token. |
-| 4 | Qwen4-35B-A3B | UD-Q4_K_XL, llama.cpp, 131K window, no drafter | 2× RTX 3080 20 GB (modded), layer split, 275 W cap | 103.3 | 81.5 | 54.8 (53%) | 114,792 | Highest HumanEval+ and MMLU of the four: HumanEval+ 97.0%, MATH-500 94.0% (tolerant reader), MMLU 86.4%, GPQA-D 91.1% on 158 scored (40 capped), tool-eval 88. Weak on strict formatting (IFBench 42.3% strict). Safety gate miss in tool-eval. HermesAgent-20 14/20 pass@1. |
+| **1** | **Inkling 2 Mini** | FITQ 2.89 bpw, TensorFold, 256K window, DFlash2 drafter | RTX 3090 24 GB (300 W cap) | 185.5 | **177.8** | 129.1 (70%) | 253,580 | Good coder, loops often. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
+| 2 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 240K window, drafter on | RTX 3090 24 GB (300 W cap) | 123.6 | 110.3 | 74.6 (60%) | 237,154 | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
+| 3 | Inkling 2 Mini | UD-Q4_K_XL, Project Maya, 1M window, drafter on | RTX 3090 24 GB (300 W cap) | 89.5 | 83.2 | 6.5 (7%) | 1,015,652 | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
+| 4 | Qwen4-35B-A3B | UD-Q4_K_XL, llama.cpp, 131K window, no drafter | 2× RTX 3080 20 GB (modded), layer split, 275 W cap | 103.3 | 81.5 | 54.8 (53%) | 114,792 | Top coder, weak formatting. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
 
 Retention is decode at the deepest rung over decode at the shallowest rung.
 
@@ -44,20 +44,12 @@ Prefill and time to first token per depth: [data/context-speed.csv](data/context
 - **Speculation flatters the Inkling rows.** All three have a drafter on. Qwen4 has none. The prose task makes the drafter's job hard, but it still gets something. Treat the gap to Qwen4 as partly the drafter.
 - **The deepest prompt is a window, not a limit.** Every run stopped at the window the server was launched with. No run failed. The hardware ceiling is past every number in the table and unmeasured.
 - **One run per config.** Two trials per depth. The prose spread between trials is under 6% on the Inkling runs. Two is still a small sample.
-- **Quality is from a different test.** The summary column comes from the full battery on each model's page in [jbrck/local-benchmarks](https://github.com/jbrck/local-benchmarks). `ctxspeed` itself scores nothing but speed. Scores across rows used different thinking settings, context sizes and hardware, and some carry footnotes (regraded MATH-500, capped GPQA items). Read the linked pages before ranking on quality.
+- **Quality is from a different test.** The quality summary is a few words, and the link goes to the full battery results for that model in [jbrck/local-benchmarks](https://github.com/jbrck/local-benchmarks). `ctxspeed` itself scores nothing but speed. Scores across rows used different thinking settings, context sizes and hardware, and some carry footnotes (regraded MATH-500, capped GPQA items). Read the linked pages before ranking on quality.
 - **Maya 240K and 1M are one model.** They are listed apart because the window changes the speed, not because they are two models.
-
-## Quality sources
-
-| Model | Full results |
-|---|---|
-| Inkling 2 Mini (FITQ) | [models/inkling-2-mini-fitq.md](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
-| Inkling 2 Mini (Maya) | [models/inkling-2-mini-maya.md](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
-| Qwen4-35B-A3B | [models/qwen4-35b-a3b-ud-q4kxl.md](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
-| Depth-test detail (3090 runs) | [hardware/rtx-3090/test/test_context-depth-speed.md](https://github.com/jbrck/local-benchmarks/blob/main/hardware/rtx-3090/test/test_context-depth-speed.md) |
 
 ## Files
 
+- [Depth-test detail for the 3090 runs](https://github.com/jbrck/local-benchmarks/blob/main/hardware/rtx-3090/test/test_context-depth-speed.md) in local-benchmarks.
 - [METHOD.md](METHOD.md): how the test runs, the prompts verbatim, how a trial counts, how to reproduce it.
 - [data/context-speed.csv](data/context-speed.csv): every depth for every run (decode, prefill, time to first token, retention, copy ratio).
 - [data/raw/](data/raw/): the leg's result JSON for the three 3090 runs, per-trial rows included. Qwen4's raw JSON was not archived, so its rows come from the model page.
