@@ -140,4 +140,4 @@ Sizing, timing, validity and the climb are the battery's. Run it with `LOCAL_MOD
 - The 10% depth tolerance drops some shallow trials (one 512-token prose trial landed 14.6% over on both Maya runs). A second resize would recover most.
 - Decode is measured over 1,024 tokens. Short windows overstate speed on engines that slow as the output grows.
 - Single stream. This says nothing about throughput under load.
-- A prefix cache can answer part of a long prompt. One FITQ 32K trial hit it (1.0 s to first token instead of 4.5 s), so the table uses the cold trial for prefill and both trials for decode.
+- A prefix cache can answer part of a long prompt. One FITQ 32K trial hit it (1.0 s to first token instead of 4.5 s), so the table uses the slowest valid trial at each depth for prefill and time to first token, and both trials for decode.

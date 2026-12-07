@@ -57,27 +57,27 @@ Each table is one run, prompts of 60K tokens and longer. Prompt tokens are what 
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 516,986 | 147.2 | 2,000 | 258.5 s |
-| 268,930 | 158.6 | 2,263 | 118.8 s |
-| 134,232 | 163.1 | 2,435 | 55.2 s |
-| 67,993 | 171.5 | 2,592 | 26.1 s |
+| 516,986 | 147.2 | 1,993 | 258.9 s |
+| 268,930 | 158.6 | 2,257 | 119.2 s |
+| 134,232 | 163.1 | 2,414 | 55.4 s |
+| 67,993 | 171.5 | 2,522 | 26.5 s |
 
 **Inkling 2 Mini, FITQ 2.89 bpw, 256K window** ([page](pages/inkling-2-mini-fitq-rtx-3090.md))
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 253,580 | 129.1 | 3,186 | 79.6 s |
-| 133,401 | 153.3 | 4,600 | 29.0 s |
-| 66,411 | 174.3 | 6,205 | 10.7 s |
+| 253,580 | 129.1 | 3,180 | 79.8 s |
+| 133,401 | 153.3 | 4,585 | 29.5 s |
+| 66,411 | 174.3 | 6,157 | 11.0 s |
 
 **Inkling 2 Mini, FITQ 2.89 bpw, 512K window** ([page](pages/inkling-2-mini-fitq-rtx-3090.md))
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 505,258 | 94.8 | 1,923 | 262.7 s |
-| 262,188 | 131.4 | 3,121 | 84.0 s |
-| 133,401 | 153.6 | 4,636 | 28.8 s |
-| 66,411 | 162.6 | 6,225 | 10.7 s |
+| 505,258 | 94.8 | 1,923 | 263.2 s |
+| 262,188 | 131.4 | 3,114 | 84.3 s |
+| 133,401 | 153.6 | 4,612 | 29.3 s |
+| 66,411 | 162.6 | 6,184 | 10.9 s |
 
 **Nemotron 3.5 Bolt 74B-A9B, IQ2_XXS, 262K window** ([page](pages/nemotron-3.5-bolt-74b-a9b-rtx-3090.md))
 
@@ -91,26 +91,26 @@ Each table is one run, prompts of 60K tokens and longer. Prompt tokens are what 
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 117,249 | 123.2 | 3,606 | 32.5 s |
-| 60,754 | 150.7 | 4,221 | 14.4 s |
+| 117,249 | 123.2 | 3,597 | 32.8 s |
+| 60,754 | 150.7 | 4,220 | 14.4 s |
 
 **Inkling 2 Mini, UD-Q4_K_XL, 1M window** ([page](pages/inkling-2-mini-maya-rtx-3090.md))
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 1,015,652 | 6.5 | 412 | 2,462.1 s |
-| 523,547 | 15.6 | 535 | 979.2 s |
-| 262,192 | 28.2 | 626 | 418.8 s |
-| 133,401 | 57.8 | 692 | 192.9 s |
-| 66,410 | 77.9 | 732 | 90.7 s |
+| 1,015,652 | 6.5 | 412 | 2,465.2 s |
+| 523,547 | 15.6 | 535 | 979.9 s |
+| 262,192 | 28.2 | 625 | 420.1 s |
+| 133,401 | 57.8 | 691 | 195.2 s |
+| 66,410 | 77.9 | 731 | 92.3 s |
 
 **Inkling 2 Mini, UD-Q4_K_XL, 240K window** ([page](pages/inkling-2-mini-maya-rtx-3090.md))
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 237,154 | 74.6 | 1,362 | 174.2 s |
-| 133,401 | 89.4 | 1,637 | 81.5 s |
-| 66,410 | 101.8 | 1,881 | 35.3 s |
+| 237,154 | 74.6 | 1,360 | 174.6 s |
+| 133,401 | 89.4 | 1,633 | 82.7 s |
+| 66,410 | 101.8 | 1,876 | 36.0 s |
 
 #### 1× RTX 3080 20 GB (modded, 275 W cap)
 
@@ -118,9 +118,9 @@ Each table is one run, prompts of 60K tokens and longer. Prompt tokens are what 
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 173,214 | 156.3 | 2,633 | 66.0 s |
-| 128,258 | 234.4 † | 2,952 | 44.5 s |
-| 66,652 | 261.1 † | 2,797 | 23.9 s |
+| 173,214 | 156.3 | 2,478 | 70.3 s |
+| 128,258 | 234.4 † | 2,586 | 53.0 s |
+| 66,652 | 261.1 † | 2,736 | 24.7 s |
 
 #### 2× RTX 3080 20 GB (modded, 275 W cap)
 
@@ -128,27 +128,27 @@ Each table is one run, prompts of 60K tokens and longer. Prompt tokens are what 
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 114,800 | 97.1 | n/a | n/a |
+| 114,800 | 97.1 | 362 | 320.8 s |
 | 111,342 | 95.8 | n/a | n/a |
 | 106,926 | 94.8 | n/a | n/a |
 | 100,528 | 95.4 | n/a | n/a |
 | 86,849 | 94.5 | n/a | n/a |
-| 66,650 | 97.4 | n/a | n/a |
+| 66,650 | 97.4 | 368 | 163.8 s |
 
 **Qwen4-35B-A3B, UD-Q4_K_XL, 131K window** ([page](pages/qwen4-35b-a3b-llamacpp-rtx-3080-pair.md))
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 114,792 | 54.8 | n/a | n/a |
+| 114,792 | 54.8 | 3,290 | 34.6 s |
 | 111,337 | 55.3 | n/a | n/a |
 | 106,923 | 56.4 | n/a | n/a |
 | 100,523 | 57.9 | n/a | n/a |
 | 86,840 | 61.5 | n/a | n/a |
-| 66,652 | 64.5 | n/a | n/a |
+| 66,652 | 64.5 | 3,455 | 17.4 s |
 
 <!-- depth-tables:end -->
 
-Prefill and time to first token: Qwen4 on FITQ has them at every depth and they are cold (the prompt cache was 0.25 GiB and time to first token scaled with depth). Qwen4 on llama.cpp has none, because its prefix cache answered most of each prompt past 32K. Flash-Next's are filled through 32K only, for the same reason.
+Prefill and time to first token are measured cold at every rung that has a number. Each cell is the slowest valid trial at that depth, so a trial a prefix cache answered cannot inflate it. The two 3080-pair runs got theirs from a second run on battery commit `3f704af`, which seeds every prompt by depth. Their rungs between 66K and 115K were bisect steps and read n/a.
 
 ## What this does and does not tell you
 

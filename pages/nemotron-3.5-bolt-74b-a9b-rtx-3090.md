@@ -15,9 +15,9 @@ Decode at the longest prompt, prose task.
 | 232,797 | 67.9 | 1,078 | 215.9 s |
 | 121,266 | 74.8 | 1,234 | 98.3 s |
 | 60,884 | 79.3 | 1,341 | 45.4 s |
-| 32,084 | 81.0 | 1,386 | 23.2 s |
-| 7,724 | 83.3 | 1,387 | 5.6 s |
-| 504 | 84.3 | 971 | 0.5 s |
+| 32,084 | 81.0 | 1,383 | 24.4 s |
+| 7,724 | 83.3 | 1,377 | 5.7 s |
+| 504 | 84.3 | 969 | 0.5 s |
 
 ### Copy task, longest prompt first
 
@@ -25,12 +25,12 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 59,547 | 79.2 | 1,342 | 44.4 s |
+| 59,547 | 79.2 | 1,341 | 44.4 s |
 | 33,322 | 81.1 | 1,380 | 24.1 s |
 | 7,572 | 83.0 | 1,377 | 5.5 s |
 | 502 | 84.3 | 967 | 0.5 s |
-| 0 | 0.0 | 0 | 0.0 s |
-| 0 | 0.0 | 0 | 0.0 s |
+| 0 | 0.0 | n/a | n/a |
+| 0 | 0.0 | n/a | n/a |
 
 ### Setup
 
