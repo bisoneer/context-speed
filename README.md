@@ -12,7 +12,7 @@ Percentages are decode at that prompt over decode at the shortest prompt.
 
 ### RTX 3090 24 GB (300 W cap)
 
-Ranked at 131K tokens, the deepest rung all six runs share. Nemotron's 131K rung counted 121,266 tokens (llama.cpp tokenizes the same text shorter), so its number is a little generous.
+Ranked at 131K tokens, the deepest rung all six runs share. Nemotron's 131K rung counted 121,266 tokens (7.5% under target), so its number is a little generous.
 
 | Rank | Model | Config | Decode @ 131K | Deepest prompt | Decode @ deepest | Quality |
 |---|---|---|---|---|---|---|
