@@ -121,6 +121,18 @@ Output: `<output-dir>/ctxspeed.result.json` with `per_trial` (every request), `p
 | Inkling 2 Mini Maya 1M | Project Maya v1.1.75 (`maya-ik2`) | UD-Q4_K_XL | 1,048,576 | on | not recorded | same |
 | Qwen4-35B-A3B | llama.cpp (`qwen4exp` architecture, commit `59b7165`) | UD-Q4_K_XL | 131,072 | none | q8_0, flash attention, 4 slots unified | 2× modded RTX 3080 20 GB, 275 W cap, layer split `-ts 1,1`, 2× Xeon Gold 6138, 262 GiB, Ubuntu 26.04 |
 | Qwen3.8-Flash-Next | Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile | IQ3_XXS (GSQ-RCO), 75.8 GB pack | 131,072 | DFlash2 (`--spec 6`, `--draft-conf 0.35`) | int8, 32,768 resident | 2× modded RTX 3080 20 GB, 275 W cap, layer split auto, same box as the Qwen4 row. Runner at `local-model-battery` commit `b9f8814`, run 2026-12-07 |
+| Qwen4-35B-A3B FITQ | TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) | FITQ 3.20 bpw, 13.9 GiB on GPU plus a 20.5 GB host-RAM embedding table | 524,288 | DFlash2 | int8, 0.25 GiB prompt cache, one stream | 1× RTX 3090 24 GB, 300 W cap, 64 GB RAM. Wrapper filler and prompts (below). 4 trials per depth. Run 2026-12-07 |
+
+## The wrapped run (Qwen4 FITQ)
+
+The stock leg gave this model invalid trials, found by reading its outputs: it refused the whole request over the writing-suite and IFBench text in the filler, and on the copy task it copied the wrong fragment, answered an embedded question or declined. [`scripts/ctxspeed_robust.py`](scripts/ctxspeed_robust.py) imports the battery's runner and changes only:
+
+- **Filler.** Drops `writing_suite_v1.json` and `ifbench_prompts.json`. MMLU, GPQA, MATH-500 and HumanEval+ remain.
+- **Copy target.** The last 400 words of the filler, wrapped in `=====PASSAGE START=====` and `=====PASSAGE END=====`, and named in the task.
+- **Prompts.** Task before and after the filler, with a reminder. Prose asks for an essay of at least 1,200 words on how the printing press changed the spread of knowledge in Europe.
+- **Trials.** Four per depth.
+
+Sizing, timing, validity and the climb are the battery's. Run it with `LOCAL_MODEL_BATTERY=<path to local-model-battery> python3 scripts/ctxspeed_robust.py --model <name> --endpoint ... --ctx 524288 --thinking off`.
 
 ## Known limits of the method
 
