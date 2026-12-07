@@ -35,13 +35,6 @@ PAGES = [
         "gpu": GPU_3090,
         "quality": f"Good coder, loops often. [Full results]({LB}models/inkling-2-mini-fitq.md).",
         "runs": [{
-            "run": "inkling-2-mini-fitq-256k",
-            "label": "256K window",
-            "setup": "TensorFold `420bd93-sm86`, FITQ 2.89 bpw, 262,144 context, DFlash2 drafter, int8 KV.",
-            "notes": "The server took every rung its window allows, so 253K is the window, not the limit. Two trials per depth.",
-            "raw": "inkling-2-mini-fitq-256k.json",
-        },
-        {
             "run": "inkling-2-mini-fitq-512k",
             "label": "512K window",
             "setup": "TensorFold `420bd93-sm86`, FITQ 2.89 bpw, 524,288 context, DFlash2 drafter, int8 KV, 0.25 GiB prompt cache, one stream, thinking off, temperature 0. Stock `ctxspeed` leg (seed 42, cap 1,024), two trials per depth. The model takes 20.2 GiB, which leaves 1.6 GiB free at this window.",
@@ -120,8 +113,8 @@ PAGES = [
         "runs": [{
             "run": "qwen3.8-flash-next-iq3xxs-131k",
             "label": "131K window",
-            "setup": "Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile, IQ3_XXS (GSQ-RCO) 75.8 GB pack, 131,072 context, DFlash2 (`--spec 6`, `--draft-conf 0.35`), int8 KV with 32,768 resident, layer split auto. Runner at `local-model-battery` commit `b9f8814`, run 2026-12-07.",
-            "notes": "One trial overshot the 131,072 window by 444 tokens and the server refused it, so the climb ended one rung early and bisected below. Depths past 66K are one trial each. Prefill and time to first token come from a second run on the same launch profile and battery commit `3f704af` (seeds include depth). Each cell is the slowest valid trial at that depth, because Strata's conversation cache answered one 65K trial at 38,897 tok/s. The rungs between 66K and 115K were bisect steps the second run did not repeat, so those cells are n/a. Prefill is slow at 512 to 32K (16 to 160 tok/s) and rises to about 365 tok/s from 60K up. Decode in the second run was about 10% lower (87.1 against 97.1 tok/s at 115K), cause unknown. The decode column keeps the first run.",
+            "setup": "Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile, IQ3_XXS (GSQ-RCO) 75.8 GB pack, 131,072 context, DFlash2 (`--spec 6`, `--draft-conf 0.35`), int8 KV with 32,768 resident, layer split auto. Runner at `local-model-battery` commit `3f704af`, run 2026-12-07.",
+            "notes": "Two trials per depth, all valid. The server took every rung its window allows, so 115,606 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Battery commit `3f704af` seeds every prompt by depth, so no rung reuses a cached prefix.",
             "raw": "qwen3.8-flash-next-iq3xxs-131k.json",
         }],
     },
@@ -134,7 +127,7 @@ PAGES = [
             "run": "qwen4-35b-a3b-131k",
             "label": "131K window",
             "setup": "llama.cpp (`qwen4exp` architecture, commit `59b7165`), UD-Q4_K_XL, 131,072 context, no drafter, q8_0 KV, flash attention, 4 slots unified, layer split `-ts 1,1`.",
-            "notes": "Two trials per depth and one past 66K, though only one of the two at 512 was valid. Prefill and time to first token come from a second run on the same server launch and battery commit `3f704af` (seeds include depth). Each cell is the slowest valid trial at that depth. The second run reached 113,969 tokens, so the 114,792 row uses that rung and the 86,840 to 111,337 rows are n/a. Decode in the second run matched this one (55.1 against 54.8 tok/s at the deepest rung).",
+            "notes": "Two trials per depth, all valid. The server took every rung its window allows, so 113,896 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Battery commit `3f704af` seeds every prompt by depth, so no rung reuses a cached prefix.",
             "raw": "qwen4-35b-a3b-131k.json",
         }],
     },

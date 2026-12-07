@@ -1,16 +1,4 @@
 run,model,config,hardware,task,depth_target,prompt_tokens,valid_trials,trials,decode_tps,retention,prefill_tps,ttft_s,copy_ratio
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,512,529,1,2,185.5,1.0,5343,0.1,0.0
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,8192,8194,2,2,186.8,1.007,8260,1.0,0.0
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,32768,33138,2,2,177.8,0.958,7489,4.5,0.0
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,65536,66411,2,2,174.3,0.94,6157,11.0,0.0
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,131072,133401,2,2,153.3,0.826,4585,29.5,0.0
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,253220,253580,2,2,129.1,0.696,3180,79.8,0.0
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,512,502,2,2,485.6,1.0,5219,0.1,0.7
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,8192,8012,2,2,349.5,0.72,8046,1.0,0.5
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,32768,31581,2,2,362.5,0.746,7468,4.3,0.4
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,65536,65459,2,2,352.5,0.726,6175,10.7,0.5
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,131072,130944,2,2,269.9,0.556,4617,28.8,0.3
-inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,253220,253492,2,2,228.8,0.471,3179,80.0,0.3
 inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,prose,512,531,1,2,123.6,1.0,1047,0.5,0.0
 inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,prose,8192,8195,2,2,119.5,0.967,2017,4.2,0.0
 inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,prose,32768,33139,2,2,110.3,0.892,2001,16.8,0.0
@@ -39,29 +27,6 @@ inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 
 inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,262144,263103,1,2,21.7,0.244,626,420.6,0.9
 inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,524288,522369,1,2,15.7,0.177,535,976.3,0.8
 inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,1016057,1017009,2,2,6.2,0.07,412,2466.3,0.9
-qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,544,,,103.3,1.0,1021,0.5,
-qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,7665,,,97.4,0.943,3389,2.2,
-qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,32468,,,81.5,0.789,3462,9.7,
-qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,66652,,,64.5,0.624,3455,17.4,
-qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,86840,,,61.5,0.595,,,
-qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,100523,,,57.9,0.561,,,
-qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,106923,,,56.4,0.546,,,
-qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,111337,,,55.3,0.535,,,
-qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,114792,,,54.8,0.53,3290,34.6,
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,512,539,1,2,108.2,1.0,16,32.1,0.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,8192,7672,2,2,103.3,0.955,68,111.3,0.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,32768,32467,2,2,104.1,0.962,130,258.0,0.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,65536,66650,2,2,97.4,0.9,368,163.8,0.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,95810,86849,1,1,94.5,0.873,,,0.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,110947,100528,1,1,95.4,0.882,,,0.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,118515,106926,1,1,94.8,0.876,,,0.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,122299,111342,1,1,95.8,0.885,,,0.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,126084,114800,1,1,97.1,0.897,362,320.8,0.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,512,503,2,2,187.3,1.0,45,11.1,1.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,8192,7892,2,2,199.4,1.065,68,123.9,1.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,32768,,0,2,,,129,268.3,
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,65536,67782,1,2,187.0,0.998,365,162.0,1.0
-qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,126084,126634,1,1,155.2,0.829,362,318.9,1.0
 qwen4-35b-a3b-fitq-3.20-dflash2-512k,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler",RTX 3090 24 GB,prose,512,506,4,4,186.6,1.0,1724,0.3,0.0
 qwen4-35b-a3b-fitq-3.20-dflash2-512k,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler",RTX 3090 24 GB,prose,8192,8114,4,4,169.4,0.908,2471,3.3,0.0
 qwen4-35b-a3b-fitq-3.20-dflash2-512k,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler",RTX 3090 24 GB,prose,32768,33355,4,4,171.2,0.917,2618,13.0,0.0
@@ -122,3 +87,20 @@ lfm2.5-24b-a2b-131k,LFM2.5-24B-A2B,"Q4_K_M, llama.cpp, 131K window, no drafter",
 lfm2.5-24b-a2b-131k,LFM2.5-24B-A2B,"Q4_K_M, llama.cpp, 131K window, no drafter",RTX 3090 24 GB,copy,32768,29725,2,2,173.1,0.912,4654,6.4,0.1
 lfm2.5-24b-a2b-131k,LFM2.5-24B-A2B,"Q4_K_M, llama.cpp, 131K window, no drafter",RTX 3090 24 GB,copy,65536,60067,2,2,151.8,0.8,4222,14.3,0.2
 lfm2.5-24b-a2b-131k,LFM2.5-24B-A2B,"Q4_K_M, llama.cpp, 131K window, no drafter",RTX 3090 24 GB,copy,126086,114860,2,2,124.5,0.656,3620,31.9,0.1
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,512,516,2,2,108.4,1.0,343,1.6,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,8192,7639,2,2,101.6,0.937,1593,4.7,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,32768,31895,2,2,100.0,0.923,2538,13.2,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,65536,60344,2,2,99.8,0.921,2957,20.4,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),prose,126084,115606,2,2,93.7,0.864,3111,37.3,0.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,512,502,1,2,147.4,1.0,334,1.5,1.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,8192,8009,2,2,191.7,1.301,1479,5.7,1.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,32768,33911,2,2,179.1,1.215,2535,13.5,1.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,65536,59082,1,2,164.5,1.116,2894,20.4,1.0
+qwen3.8-flash-next-iq3xxs-131k,Qwen3.8-Flash-Next,"IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2",2x RTX 3080 20 GB (modded),copy,126084,114876,2,2,178.2,1.209,2863,40.3,1.0
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,512,520,2,2,102.7,1.0,1021,0.5,0.0
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,8192,7640,2,2,98.0,0.954,3389,2.2,0.0
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,32768,31898,2,2,83.8,0.816,3462,9.7,0.0
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,65536,60342,2,2,70.8,0.689,3455,17.4,0.0
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,126073,113896,2,2,55.1,0.537,3290,34.6,0.0
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),copy,8192,7559,1,2,97.0,1.0,3294,2.3,0.0
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),copy,65536,59157,2,2,71.1,0.733,3433,17.2,0.0

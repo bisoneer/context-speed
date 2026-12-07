@@ -4,42 +4,7 @@
 
 Decode at the longest prompt, prose task.
 
-- 256K window: 129.1 tok/s at 253,580 tokens (70% of its shortest-prompt rate)
 - 512K window: 94.8 tok/s at 505,258 tokens (54% of its shortest-prompt rate)
-
-## 256K window
-
-### Prose task, longest prompt first
-
-| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
-|---|---|---|---|
-| 253,580 | 129.1 | 3,180 | 79.8 s |
-| 133,401 | 153.3 | 4,585 | 29.5 s |
-| 66,411 | 174.3 | 6,157 | 11.0 s |
-| 33,138 | 177.8 | 7,489 | 4.5 s |
-| 8,194 | 186.8 | 8,260 | 1.0 s |
-| 529 | 185.5 | 5,343 | 0.1 s |
-
-### Copy task, longest prompt first
-
-The copy task asks the model to repeat a passage from the prompt, so a drafter can lift text from context. Its decode rate is higher than prose and is not comparable to it. Use the prose table for comparisons.
-
-| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
-|---|---|---|---|
-| 253,492 | 228.8 | 3,179 | 80.0 s |
-| 130,944 | 269.9 | 4,617 | 28.8 s |
-| 65,459 | 352.5 | 6,175 | 10.7 s |
-| 31,581 | 362.5 | 7,468 | 4.3 s |
-| 8,012 | 349.5 | 8,046 | 1.0 s |
-| 502 | 485.6 | 5,219 | 0.1 s |
-
-### Setup
-
-TensorFold `420bd93-sm86`, FITQ 2.89 bpw, 262,144 context, DFlash2 drafter, int8 KV.
-
-The server took every rung its window allows, so 253K is the window, not the limit. Two trials per depth.
-
-Raw result: [data/raw/inkling-2-mini-fitq-256k.json](../data/raw/inkling-2-mini-fitq-256k.json)
 
 ## 512K window
 

@@ -116,11 +116,11 @@ Output: `<output-dir>/ctxspeed.result.json` with `per_trial` (every request), `p
 
 | Run | Engine | Quant | Window | Drafter | KV cache | Hardware |
 |---|---|---|---|---|---|---|
-| Inkling 2 Mini FITQ | TensorFold `420bd93-sm86` | FITQ 2.89 bpw | 262,144 | DFlash2 | int8 | RTX 3090 24 GB, 300 W cap, i7-8700K, 64 GB, Ubuntu 24.04 |
+| Inkling 2 Mini FITQ | TensorFold `420bd93-sm86` | FITQ 2.89 bpw | 524,288 | DFlash2 | int8 | RTX 3090 24 GB, 300 W cap, i7-8700K, 64 GB, Ubuntu 24.04 |
 | Inkling 2 Mini Maya 240K | Project Maya v1.1.75 (`maya-ik2`) | UD-Q4_K_XL | 245,760 | on | not recorded | same |
 | Inkling 2 Mini Maya 1M | Project Maya v1.1.75 (`maya-ik2`) | UD-Q4_K_XL | 1,048,576 | on | not recorded | same |
 | Qwen4-35B-A3B | llama.cpp (`qwen4exp` architecture, commit `59b7165`) | UD-Q4_K_XL | 131,072 | none | q8_0, flash attention, 4 slots unified | 2× modded RTX 3080 20 GB, 275 W cap, layer split `-ts 1,1`, 2× Xeon Gold 6138, 262 GiB, Ubuntu 26.04 |
-| Qwen3.8-Flash-Next | Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile | IQ3_XXS (GSQ-RCO), 75.8 GB pack | 131,072 | DFlash2 (`--spec 6`, `--draft-conf 0.35`) | int8, 32,768 resident | 2× modded RTX 3080 20 GB, 275 W cap, layer split auto, same box as the Qwen4 row. Runner at `local-model-battery` commit `b9f8814`, run 2026-12-07 |
+| Qwen3.8-Flash-Next | Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile | IQ3_XXS (GSQ-RCO), 75.8 GB pack | 131,072 | DFlash2 (`--spec 6`, `--draft-conf 0.35`) | int8, 32,768 resident | 2× modded RTX 3080 20 GB, 275 W cap, layer split auto, same box as the Qwen4 row. Runner at `local-model-battery` commit `3f704af`, run 2026-12-07 |
 | Qwen4-35B-A3B FITQ | TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) | FITQ 3.20 bpw, 13.9 GiB on GPU plus a 20.5 GB host-RAM embedding table | 524,288 | DFlash2 | int8, 0.25 GiB prompt cache, one stream | 1× RTX 3090 24 GB, 300 W cap, 64 GB RAM. Wrapper filler and prompts (below). 4 trials per depth. Run 2026-12-07 |
 
 ## The wrapped run (Qwen4 FITQ)

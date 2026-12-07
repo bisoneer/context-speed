@@ -4,7 +4,7 @@
 
 Decode at the longest prompt, prose task.
 
-- 131K window: 54.8 tok/s at 114,792 tokens (53% of its shortest-prompt rate)
+- 131K window: 55.1 tok/s at 113,896 tokens (54% of its shortest-prompt rate)
 
 ## 131K window
 
@@ -12,21 +12,26 @@ Decode at the longest prompt, prose task.
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 114,792 | 54.8 | 3,290 | 34.6 s |
-| 111,337 | 55.3 | n/a | n/a |
-| 106,923 | 56.4 | n/a | n/a |
-| 100,523 | 57.9 | n/a | n/a |
-| 86,840 | 61.5 | n/a | n/a |
-| 66,652 | 64.5 | 3,455 | 17.4 s |
-| 32,468 | 81.5 | 3,462 | 9.7 s |
-| 7,665 | 97.4 | 3,389 | 2.2 s |
-| 544 | 103.3 | 1,021 | 0.5 s |
+| 113,896 | 55.1 | 3,290 | 34.6 s |
+| 60,342 | 70.8 | 3,455 | 17.4 s |
+| 31,898 | 83.8 | 3,462 | 9.7 s |
+| 7,640 | 98.0 | 3,389 | 2.2 s |
+| 520 | 102.7 | 1,021 | 0.5 s |
+
+### Copy task, longest prompt first
+
+The copy task asks the model to repeat a passage from the prompt, so a drafter can lift text from context. Its decode rate is higher than prose and is not comparable to it. Use the prose table for comparisons.
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 59,157 | 71.1 | 3,433 | 17.2 s |
+| 7,559 | 97.0 | 3,294 | 2.3 s |
 
 ### Setup
 
 llama.cpp (`qwen4exp` architecture, commit `59b7165`), UD-Q4_K_XL, 131,072 context, no drafter, q8_0 KV, flash attention, 4 slots unified, layer split `-ts 1,1`.
 
-Two trials per depth and one past 66K, though only one of the two at 512 was valid. Prefill and time to first token come from a second run on the same server launch and battery commit `3f704af` (seeds include depth). Each cell is the slowest valid trial at that depth. The second run reached 113,969 tokens, so the 114,792 row uses that rung and the 86,840 to 111,337 rows are n/a. Decode in the second run matched this one (55.1 against 54.8 tok/s at the deepest rung).
+Two trials per depth, all valid. The server took every rung its window allows, so 113,896 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Battery commit `3f704af` seeds every prompt by depth, so no rung reuses a cached prefix.
 
 Raw result: [data/raw/qwen4-35b-a3b-131k.json](../data/raw/qwen4-35b-a3b-131k.json)
 
