@@ -50,6 +50,19 @@ PAGES = [
         }],
     },
     {
+        "slug": "nemotron-3.5-bolt-74b-a9b-rtx-3090",
+        "title": "Nemotron 3.5 Bolt 74B-A9B, IQ2_XXS on RTX 3090",
+        "gpu": GPU_3090,
+        "quality": f"Strong reasoning, tool-gate fail. [Full results]({LB}models/nemotron-3.5-bolt-74b-a9b.md).",
+        "runs": [{
+            "run": "nemotron-3.5-bolt-74b-a9b-262k",
+            "label": "262K window",
+            "setup": "llama.cpp build 11670 (`b76b13379`), NVIDIA's 24 GB IQ2_XXS GGUF (22 GB), 262,144 context, flash attention on, no drafter, prompt cache off, one slot, thinking off, temperature 0. Stock `ctxspeed` leg (seed 42, cap 1,024), two trials per depth.",
+            "notes": "The server took every rung its window allows, so 233K is the window, not the limit. Prefill is cold at every rung. llama.cpp's token count missed the target depth on 8 of 12 copy trials, so those trials are dropped and the copy rows are thin. Use the prose table.",
+            "raw": "nemotron-3.5-bolt-74b-a9b-262k.json",
+        }],
+    },
+    {
         "slug": "inkling-2-mini-maya-rtx-3090",
         "title": "Inkling 2 Mini, UD-Q4_K_XL on Project Maya, RTX 3090",
         "gpu": GPU_3090,

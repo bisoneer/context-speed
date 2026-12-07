@@ -100,3 +100,15 @@ inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window,
 inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,131072,130944,2,2,246.4,0.58,4684.4,28.0,0.2
 inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,262144,263294,2,2,224.3,0.528,3107.9,84.7,0.3
 inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,507500,505157,2,2,211.6,0.498,1926.4,262.2,0.4
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,512,504,2,2,84.3,1.0,971.0,0.5,0.0
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,8192,7724,2,2,83.3,0.988,1387.1,5.6,0.0
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,32768,32084,2,2,81.0,0.961,1385.6,23.2,0.0
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,65536,60884,2,2,79.3,0.941,1341.3,45.4,0.0
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,131072,121266,1,2,74.8,0.887,1233.8,98.3,0.0
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,253219,232797,1,2,67.9,0.805,1078.4,215.9,0.0
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,copy,512,502,1,2,84.3,1.0,967.4,0.5,1.0
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,copy,8192,7572,1,2,83.0,0.985,1377.4,5.5,0.0
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,copy,32768,33322,1,2,81.1,0.962,1380.0,24.1,0.2
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,copy,65536,59547,1,2,79.2,0.94,1341.5,44.4,0.1
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,copy,131072,0,0,2,0.0,0.0,0.0,0.0,0.0
+nemotron-3.5-bolt-74b-a9b-262k,Nemotron 3.5 Bolt 74B-A9B,"IQ2_XXS GGUF, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,copy,253219,0,0,2,0.0,0.0,0.0,0.0,0.0
