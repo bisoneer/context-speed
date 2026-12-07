@@ -1,0 +1,50 @@
+run,model,config,hardware,task,depth_target,prompt_tokens,valid_trials,trials,decode_tps,retention,prefill_tps,ttft_s,copy_ratio
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,512,529,1,2,185.5,1.0,5337.9,0.1,0.0
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,8192,8194,2,2,186.8,1.007,8480.4,1.0,0.0
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,32768,33138,2,2,177.8,0.958,19436.8,2.8,0.0
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,65536,66411,2,2,174.3,0.94,6204.8,10.7,0.0
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,131072,133401,2,2,153.3,0.826,4599.8,29.0,0.0
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,prose,253220,253580,2,2,129.1,0.696,3186.5,79.6,0.0
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,512,502,2,2,485.6,1.0,5245.0,0.1,0.7
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,8192,8012,2,2,349.5,0.72,8346.1,1.0,0.5
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,32768,31581,2,2,362.5,0.746,7502.1,4.2,0.4
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,65536,65459,2,2,352.5,0.726,6219.2,10.5,0.5
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,131072,130944,2,2,269.9,0.556,4647.0,28.2,0.3
+inkling-2-mini-fitq-256k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 256K window",RTX 3090 24 GB,copy,253220,253492,2,2,228.8,0.471,3188.8,79.5,0.3
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,prose,512,531,1,2,123.6,1.0,1048.0,0.5,0.0
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,prose,8192,8195,2,2,119.5,0.967,2090.9,3.9,0.0
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,prose,32768,33139,2,2,110.3,0.892,2025.6,16.4,0.0
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,prose,65536,66410,2,2,101.8,0.824,1881.4,35.3,0.0
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,prose,131072,133401,2,2,89.4,0.723,1636.8,81.5,0.0
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,prose,237326,237154,2,2,74.6,0.604,1361.5,174.2,0.0
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,copy,512,502,1,2,189.0,1.0,1033.5,0.5,0.5
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,copy,8192,7818,1,2,246.7,1.305,2137.4,3.7,1.0
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,copy,32768,31579,2,2,226.7,1.199,2020.5,15.6,1.0
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,copy,65536,65459,2,2,166.2,0.879,1876.2,34.9,0.2
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,copy,131072,128981,1,2,135.5,0.717,1652.7,78.0,0.3
+inkling-2-mini-maya-240k,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 240K window",RTX 3090 24 GB,copy,237326,237201,1,2,114.2,0.604,1362.3,174.1,0.1
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,prose,512,531,1,2,89.5,1.0,226.2,2.3,0.0
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,prose,8192,8195,2,2,87.6,0.979,705.2,11.7,0.0
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,prose,32768,33139,2,2,83.2,0.93,743.4,44.6,0.0
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,prose,65536,66410,2,2,77.9,0.87,732.1,90.7,0.0
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,prose,131072,133401,2,2,57.8,0.646,691.5,192.9,0.0
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,prose,262144,262192,2,2,28.2,0.315,626.1,418.8,0.5
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,prose,524288,523547,2,2,15.6,0.174,534.6,979.2,0.0
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,prose,1016057,1015652,2,2,6.5,0.073,412.5,2462.1,0.0
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,512,502,1,2,88.9,1.0,221.5,2.3,0.7
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,8192,7818,1,2,87.2,0.981,742.2,10.5,1.0
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,32768,31579,2,2,83.2,0.936,735.6,42.9,1.0
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,65536,65459,2,2,77.8,0.875,724.7,90.3,0.1
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,131072,128981,1,2,63.6,0.715,695.2,185.5,0.1
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,262144,263103,1,2,21.7,0.244,625.6,420.6,0.9
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,524288,522369,1,2,15.7,0.177,535.0,976.3,0.8
+inkling-2-mini-maya-1m,Inkling 2 Mini,"UD-Q4_K_XL, Project Maya, 1M window",RTX 3090 24 GB,copy,1016057,1017009,2,2,6.2,0.07,412.4,2465.8,0.9
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,544,,,103.3,1.0,,,
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,7665,,,97.4,0.943,,,
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,32468,,,81.5,0.789,,,
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,66652,,,64.5,0.624,,,
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,86840,,,61.5,0.595,,,
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,100523,,,57.9,0.561,,,
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,106923,,,56.4,0.546,,,
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,111337,,,55.3,0.535,,,
+qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,,114792,,,54.8,0.53,,,
