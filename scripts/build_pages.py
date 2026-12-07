@@ -11,6 +11,7 @@ LB = "https://github.com/jbrck/local-benchmarks/blob/main/"
 
 GPU_3090 = "RTX 3090 24 GB (300 W cap)"
 GPU_3080 = "2× RTX 3080 20 GB (modded, 275 W cap)"
+GPU_3080_1 = "1× RTX 3080 20 GB (modded, 275 W cap)"
 
 PAGES = [
     {
@@ -64,6 +65,21 @@ PAGES = [
         ],
     },
     {
+        "slug": "qwen4-35b-a3b-fitq-rtx-3080",
+        "title": "Qwen4-35B-A3B, FITQ 3.20 bpw on 1× RTX 3080 20 GB",
+        "gpu": GPU_3080_1,
+        "quality": "Speed only, no battery run on this build. The scored Qwen4 results are the llama.cpp build on the 3080 pair: "
+                   f"[Qwen4-35B-A3B UD-Q4_K_XL]({LB}models/qwen4-35b-a3b-ud-q4kxl.md).",
+        "runs": [{
+            "run": "qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080",
+            "label": "196K window",
+            "setup": "TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) on one card of badger-003 (GPU 1, 275 W cap), FITQ 3.20 bpw, 196,608 context, DFlash2 drafter, int8 KV, thinking off, temperature 0, one stream. Stock `ctxspeed` leg, two trials per depth.",
+            "notes": "Only 15 of 24 trials were valid. The deepest prose point (173,214 tokens, both trials valid) is the one to read. The two mid-depth prose medians marked † read above this run's own 512-token rate (149% and 134%), which a drafter-friendly output can cause, so treat them as unreliable. The copy task has valid trials at only four depths. The server took every rung its window allows, so 189,643 is the window, not the limit. A 131K-window run on the same card is left out: 10 of 22 valid and no prose point past 107K.",
+            "raw": "qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080.json",
+            "suspect": [66652, 128258],
+        }],
+    },
+    {
         "slug": "qwen3.8-flash-next-rtx-3080-pair",
         "title": "Qwen3.8-Flash-Next, IQ3_XXS (GSQ-RCO) on 2× RTX 3080 20 GB",
         "gpu": GPU_3080,
@@ -100,7 +116,7 @@ def fmt(x, nd=1):
     return "n/a" if x is None else f"{x:,.{nd}f}"
 
 
-def table(rows):
+def table(rows, suspect=()):
     out = ["| Prompt tokens | Decode tok/s | Of shortest rung | Prefill tok/s | Time to first token |",
            "|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: -int(r["prompt_tokens"] or 0)):
@@ -110,7 +126,7 @@ def table(rows):
         ret = num(r["retention"])
         ttft = num(r["ttft_s"])
         out.append(
-            f"| {pt:,} | {fmt(num(r['decode_tps']))} | {'n/a' if ret is None else f'{ret*100:.0f}%'} "
+            f"| {pt:,} | {fmt(num(r['decode_tps']))}{' †' if pt in suspect else ''} | {'n/a' if ret is None else f'{ret*100:.0f}%'} "
             f"| {fmt(num(r['prefill_tps']), 0)} | {'n/a' if ttft is None else f'{ttft:,.1f} s'} |")
     return "\n".join(out)
 
@@ -129,7 +145,7 @@ def main():
         lines += ["Decode at the longest prompt, prose task.", ""] + [f"- {h}" for h in heads] + [""]
         for run in pg["runs"]:
             lines += [f"## {run['label']}", "", "### Prose task, longest prompt first", "",
-                      table([r for r in data if r["run"] == run["run"] and r["task"] == "prose"]), ""]
+                      table([r for r in data if r["run"] == run["run"] and r["task"] == "prose"], run.get("suspect", ())), ""]
             copy = [r for r in data if r["run"] == run["run"] and r["task"] == "copy" and r["decode_tps"]]
             if copy:
                 lines += ["### Copy task, longest prompt first", "",

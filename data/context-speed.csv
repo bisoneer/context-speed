@@ -76,3 +76,13 @@ qwen4-35b-a3b-fitq-3.20-dflash2-512k,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 5
 qwen4-35b-a3b-fitq-3.20-dflash2-512k,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler",RTX 3090 24 GB,copy,131072,135430,4,4,565.5,0.876,2452.1,55.4,1.0
 qwen4-35b-a3b-fitq-3.20-dflash2-512k,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler",RTX 3090 24 GB,copy,262144,267463,4,4,535.1,0.829,2249.7,119.0,1.0
 qwen4-35b-a3b-fitq-3.20-dflash2-512k,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler",RTX 3090 24 GB,copy,507418,516873,4,4,482.9,0.748,1997.1,258.9,1.0
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),prose,512,544,1,2,175.3,1.0,3325.8,0.2,0.0
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),prose,8192,7503,1,2,168.1,0.959,6065.4,1.2,0.0
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),prose,32768,34910,1,2,151.8,0.866,5659.0,6.2,0.0
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),prose,65536,66652,2,2,261.1,1.489,2796.6,23.9,0.0
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),prose,131072,128258,2,2,234.4,1.337,2952.2,44.5,0.0
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),prose,189643,173214,2,2,156.3,0.892,2632.9,66.0,0.0
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),copy,512,504,2,2,231.5,1.0,3294.0,0.2,0.0
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),copy,65536,66453,2,2,164.9,0.712,2687.1,24.7,0.0
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),copy,131072,135171,1,2,175.9,0.76,2515.1,53.7,0.1
+qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),copy,189643,170706,1,2,451.1,1.949,2439.3,70.0,1.0

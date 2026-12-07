@@ -21,6 +21,16 @@ Ranked at 131K tokens, the deepest rung all four runs share.
 | 3 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 240K window, drafter on | 89.4 | 237,154 | 74.6 (60%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
 | 4 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 1M window, drafter on | 57.8 | 1,015,652 | 6.5 (7%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
 
+### 1× RTX 3080 20 GB (modded, 275 W cap)
+
+One run. Ranked at its deepest prompt, 173K tokens, which is the window's top rung.
+
+| Rank | Model | Config | Decode @ 173K | Quality |
+|---|---|---|---|---|
+| **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3080.md)** | FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter | **156.3 (89%)** | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3080.md) |
+
+Read the 173K point only. The 66K and 131K medians on this run sit above its own 512-token rate, so they are unreliable (flagged † on the page).
+
 ### 2× RTX 3080 20 GB (modded, 275 W cap)
 
 Ranked at about 115K tokens, the deepest prompt both runs reached. Both stopped at a 131K window.
@@ -46,6 +56,16 @@ All values are decode tok/s. Prompt tokens are what the server counted. Shorter 
 | ~237K to 253K | n/a | 129.1 | 74.6 | n/a |
 | 131,072 | 163.1 | 153.3 | 89.4 | 57.8 |
 
+#### 1× RTX 3080 20 GB (modded)
+
+| Depth (tokens) | Qwen4 FITQ 196K |
+|---|---|
+| ~173K (173,214) | 156.3 |
+| 128,258 | 234.4 † |
+| 66,652 | 261.1 † |
+
+† Unreliable: above the run's own 512-token rate (175.3). Only 15 of 24 trials were valid.
+
 #### 2× RTX 3080 20 GB (modded)
 
 | Depth (tokens) | Flash-Next 131K | Qwen4 llama.cpp 131K |
@@ -69,7 +89,7 @@ Prefill and time to first token: Qwen4 on FITQ has them at every depth and they 
 - **One run per config.** Two trials per depth (Flash-Next's depths past 66K are one trial each, from the bisect). The prose spread between trials is under 6% on the Inkling runs. Two is still a small sample.
 - **Quality is from a different test.** The quality summary is a few words, and the link goes to the full battery results for that model in [jbrck/local-benchmarks](https://github.com/jbrck/local-benchmarks). `ctxspeed` itself scores nothing but speed. Scores across rows used different thinking settings, context sizes and hardware, and some carry footnotes (regraded MATH-500, capped GPQA items). Read the linked pages before ranking on quality.
 - **Qwen4 FITQ used a different filler and prompt.** The stock leg gave invalid trials on this model: it refused the writing-suite and IFBench text in the filler, and copied the wrong fragment on the copy task. The run wraps the leg ([scripts/ctxspeed_robust.py](scripts/ctxspeed_robust.py)), drops those two files from the filler, marks the copy target with PASSAGE lines and asks a different essay question. It also used four trials per depth, not two. Depth, seed, decode window and timing are unchanged. All 56 trials were valid. Do not stack its numbers on the other rows as if the prompts were identical.
-- **Unranked runs on badger-003.** Three earlier runs on the 3080 pair's cards are left out: Inkling FITQ 2.89 bpw at a 128K window and Qwen4 FITQ 3.20 bpw at 131K and 196K windows, each on one 3080 with the stock leg. Only 10 to 16 of their 22 to 32 trials were valid, and some prose medians sit above their own 512-token rate (261 tok/s at 65K against 175 at 512 on the 196K run), which means the valid trials are too few to trust. They are not a result. A rerun on the wrapped leg would replace them.
+- **One 3080 run is weak.** Qwen4 FITQ on 1× RTX 3080 used the stock leg, and only 15 of 24 trials were valid. Its 173K point had both trials valid. Its 66K and 131K medians are flagged. Two other single-3080 runs are left out: Inkling FITQ at 128K (no valid prose past 65K) and Qwen4 FITQ at 131K (10 of 22 valid, no prose point past 107K). A rerun on the wrapped leg would replace all three.
 - **Maya 240K and 1M are one model.** They are listed apart because the window changes the speed, not because they are two models.
 
 ## Files
