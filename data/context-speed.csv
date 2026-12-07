@@ -104,3 +104,15 @@ qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 308
 qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),prose,126073,113896,2,2,55.1,0.537,3290,34.6,0.0
 qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),copy,8192,7559,1,2,97.0,1.0,3294,2.3,0.0
 qwen4-35b-a3b-131k,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window",2x RTX 3080 20 GB (modded),copy,65536,59157,2,2,71.1,0.733,3433,17.2,0.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,512,519,2,2,68.0,1.0,651,0.8,0.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,8192,7667,2,2,66.3,0.975,1149,6.7,0.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,32768,31917,2,2,60.1,0.884,1051,32.0,0.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,65536,60373,2,2,58.0,0.853,921,65.7,0.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,131072,133020,2,2,50.5,0.743,683,194.7,0.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,253106,243871,2,2,43.0,0.632,471,546.6,0.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,512,487,1,2,92.0,1.0,628,0.8,1.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,8192,7588,1,2,89.1,0.968,1154,6.6,1.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,32768,33225,1,2,84.5,0.918,1049,31.7,1.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,65536,59159,2,2,77.3,0.84,925,64.0,1.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,131072,131406,1,2,71.4,0.776,686,191.5,1.0
+mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,253106,256554,2,2,60.0,0.652,472,543.5,1.0

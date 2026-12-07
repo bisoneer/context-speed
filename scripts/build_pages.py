@@ -56,6 +56,19 @@ PAGES = [
         }],
     },
     {
+        "slug": "mirai-s-qwen3.8-27b-rtx-3090",
+        "title": "Mirai S Qwen3.8-27B, 2.4 bpw trellis on RTX 3090",
+        "gpu": GPU_3090,
+        "quality": f"Best all-round, finished LiveCodeBench. [Full results]({LB}models/mirai-s-qwen3-8-27b.md).",
+        "runs": [{
+            "run": "mirai-s-qwen3.8-27b-262k",
+            "label": "262K window",
+            "setup": "Mirai S-ada (llama.cpp fork), 2.4 bpw trellis GGUF (about 11 GB), 262,144 context, flash attention on, q8_0 KV, MTP drafting, prompt cache off (`--no-cache-prompt -cram 0`), one slot, thinking off, temperature 0. Stock `ctxspeed` leg (seed 42, cap 1,024), two trials per depth, battery commit `3f704af`.",
+            "notes": "The server took every rung its window allows, so 258K is the window, not the limit. Prefill is cold at every rung and each cell is the slowest valid trial. All 12 prose trials were valid. Four copy trials missed the target length and are dropped. The copy task reads higher than prose because MTP drafting gets more from repeated text.",
+            "raw": "mirai-s-qwen3.8-27b-262k.json",
+        }],
+    },
+    {
         "slug": "lfm2.5-24b-a2b-rtx-3090",
         "title": "LFM2.5-24B-A2B, Q4_K_M on RTX 3090",
         "gpu": GPU_3090,
