@@ -116,19 +116,49 @@ def fmt(x, nd=1):
     return "n/a" if x is None else f"{x:,.{nd}f}"
 
 
-def table(rows, suspect=()):
-    out = ["| Prompt tokens | Decode tok/s | Of shortest rung | Prefill tok/s | Time to first token |",
-           "|---|---|---|---|---|"]
+def table(rows, suspect=(), min_tokens=0):
+    out = ["| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |",
+           "|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: -int(r["prompt_tokens"] or 0)):
         pt = int(r["prompt_tokens"]) if r["prompt_tokens"] else None
-        if pt is None or r["decode_tps"] == "":
+        if pt is None or r["decode_tps"] == "" or pt < min_tokens:
             continue
-        ret = num(r["retention"])
         ttft = num(r["ttft_s"])
         out.append(
-            f"| {pt:,} | {fmt(num(r['decode_tps']))}{' †' if pt in suspect else ''} | {'n/a' if ret is None else f'{ret*100:.0f}%'} "
+            f"| {pt:,} | {fmt(num(r['decode_tps']))}{' †' if pt in suspect else ''} "
             f"| {fmt(num(r['prefill_tps']), 0)} | {'n/a' if ttft is None else f'{ttft:,.1f} s'} |")
     return "\n".join(out)
+
+
+LONG = 60000
+START, END = "<!-- depth-tables:start -->", "<!-- depth-tables:end -->"
+
+
+def readme_tables(data):
+    """One long-prompt table per run, grouped by GPU, injected into README.md."""
+    gpus = []
+    for pg in PAGES:
+        if pg["gpu"] not in gpus:
+            gpus.append(pg["gpu"])
+    lines = []
+    for gpu in gpus:
+        lines += [f"#### {gpu}", ""]
+        for pg in PAGES:
+            if pg["gpu"] != gpu:
+                continue
+            for run in pg["runs"]:
+                prose = [r for r in data if r["run"] == run["run"] and r["task"] == "prose"]
+                head = pg["title"].split(" on ")[0]
+                lines += [f"**{head}, {run['label']}** ([page](pages/{pg['slug']}.md))", "",
+                          table(prose, run.get("suspect", ()), LONG), ""]
+    block = "\n".join(lines).rstrip() + "\n"
+    readme = ROOT / "README.md"
+    txt = readme.read_text()
+    if START not in txt:
+        raise SystemExit("README.md has no depth-tables markers")
+    pre, rest = txt.split(START, 1)
+    _, post = rest.split(END, 1)
+    readme.write_text(pre + START + "\n\n" + block + "\n" + END + post)
 
 
 def main():
@@ -159,6 +189,8 @@ def main():
         lines += ["---", "", "[Back to the ranking](../README.md) | [Test method](../METHOD.md)", ""]
         (ROOT / "pages" / f"{pg['slug']}.md").write_text("\n".join(lines))
         print("wrote", pg["slug"])
+    readme_tables(data)
+    print("updated README depth tables")
 
 
 if __name__ == "__main__":

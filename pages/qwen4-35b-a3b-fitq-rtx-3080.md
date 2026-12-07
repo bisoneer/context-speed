@@ -10,25 +10,25 @@ Decode at the longest prompt, prose task.
 
 ### Prose task, longest prompt first
 
-| Prompt tokens | Decode tok/s | Of shortest rung | Prefill tok/s | Time to first token |
-|---|---|---|---|---|
-| 173,214 | 156.3 | 89% | 2,633 | 66.0 s |
-| 128,258 | 234.4 † | 134% | 2,952 | 44.5 s |
-| 66,652 | 261.1 † | 149% | 2,797 | 23.9 s |
-| 34,910 | 151.8 | 87% | 5,659 | 6.2 s |
-| 7,503 | 168.1 | 96% | 6,065 | 1.2 s |
-| 544 | 175.3 | 100% | 3,326 | 0.2 s |
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 173,214 | 156.3 | 2,633 | 66.0 s |
+| 128,258 | 234.4 † | 2,952 | 44.5 s |
+| 66,652 | 261.1 † | 2,797 | 23.9 s |
+| 34,910 | 151.8 | 5,659 | 6.2 s |
+| 7,503 | 168.1 | 6,065 | 1.2 s |
+| 544 | 175.3 | 3,326 | 0.2 s |
 
 ### Copy task, longest prompt first
 
 The copy task asks the model to repeat a passage from the prompt, so a drafter can lift text from context. Its decode rate is higher than prose and is not comparable to it. Use the prose table for comparisons.
 
-| Prompt tokens | Decode tok/s | Of shortest rung | Prefill tok/s | Time to first token |
-|---|---|---|---|---|
-| 170,706 | 451.1 | 195% | 2,439 | 70.0 s |
-| 135,171 | 175.9 | 76% | 2,515 | 53.7 s |
-| 66,453 | 164.9 | 71% | 2,687 | 24.7 s |
-| 504 | 231.5 | 100% | 3,294 | 0.2 s |
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 170,706 | 451.1 | 2,439 | 70.0 s |
+| 135,171 | 175.9 | 2,515 | 53.7 s |
+| 66,453 | 164.9 | 2,687 | 24.7 s |
+| 504 | 231.5 | 3,294 | 0.2 s |
 
 ### Setup
 

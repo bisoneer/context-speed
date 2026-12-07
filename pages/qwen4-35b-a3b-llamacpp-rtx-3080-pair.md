@@ -10,17 +10,17 @@ Decode at the longest prompt, prose task.
 
 ### Prose task, longest prompt first
 
-| Prompt tokens | Decode tok/s | Of shortest rung | Prefill tok/s | Time to first token |
-|---|---|---|---|---|
-| 114,792 | 54.8 | 53% | n/a | n/a |
-| 111,337 | 55.3 | 54% | n/a | n/a |
-| 106,923 | 56.4 | 55% | n/a | n/a |
-| 100,523 | 57.9 | 56% | n/a | n/a |
-| 86,840 | 61.5 | 60% | n/a | n/a |
-| 66,652 | 64.5 | 62% | n/a | n/a |
-| 32,468 | 81.5 | 79% | n/a | n/a |
-| 7,665 | 97.4 | 94% | n/a | n/a |
-| 544 | 103.3 | 100% | n/a | n/a |
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 114,792 | 54.8 | n/a | n/a |
+| 111,337 | 55.3 | n/a | n/a |
+| 106,923 | 56.4 | n/a | n/a |
+| 100,523 | 57.9 | n/a | n/a |
+| 86,840 | 61.5 | n/a | n/a |
+| 66,652 | 64.5 | n/a | n/a |
+| 32,468 | 81.5 | n/a | n/a |
+| 7,665 | 97.4 | n/a | n/a |
+| 544 | 103.3 | n/a | n/a |
 
 ### Setup
 

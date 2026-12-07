@@ -44,40 +44,82 @@ Translation: on the 3090, Qwen4 on FITQ leads at 131K (163 tok/s) and is the onl
 
 ### Depth curves, longest prompt first (prose task)
 
-All values are decode tok/s. Prompt tokens are what the server counted. Shorter prompts are on each model's page and in [data/context-speed.csv](data/context-speed.csv), which also has prefill and time to first token.
+Each table is one run, prompts of 60K tokens and longer. Prompt tokens are what the server counted. Decode is the median of the valid trials. Shorter prompts are on each model's page and in [data/context-speed.csv](data/context-speed.csv).
 
-#### RTX 3090 24 GB
+<!-- depth-tables:start -->
 
-| Depth (tokens) | Qwen4 FITQ 524K | Inkling FITQ 256K | Inkling Maya 240K | Inkling Maya 1M |
-|---|---|---|---|---|
-| ~1M (1,015,652) | n/a | n/a | n/a | 6.5 |
-| ~507K to 524K | 147.2 | n/a | n/a | 15.6 |
-| 262,144 | 158.6 | n/a | n/a | 28.2 |
-| ~237K to 253K | n/a | 129.1 | 74.6 | n/a |
-| 131,072 | 163.1 | 153.3 | 89.4 | 57.8 |
+#### RTX 3090 24 GB (300 W cap)
 
-#### 1× RTX 3080 20 GB (modded)
+**Qwen4-35B-A3B, FITQ 3.20 bpw, 524K window** ([page](pages/qwen4-35b-a3b-fitq-rtx-3090.md))
 
-| Depth (tokens) | Qwen4 FITQ 196K |
-|---|---|
-| ~173K (173,214) | 156.3 |
-| 128,258 | 234.4 † |
-| 66,652 | 261.1 † |
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 516,986 | 147.2 | 2,000 | 258.5 s |
+| 268,930 | 158.6 | 2,263 | 118.8 s |
+| 134,232 | 163.1 | 2,435 | 55.2 s |
+| 67,993 | 171.5 | 2,592 | 26.1 s |
 
-† Unreliable: above the run's own 512-token rate (175.3). Only 15 of 24 trials were valid.
+**Inkling 2 Mini, FITQ 2.89 bpw, 256K window** ([page](pages/inkling-2-mini-fitq-rtx-3090.md))
 
-#### 2× RTX 3080 20 GB (modded)
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 253,580 | 129.1 | 3,186 | 79.6 s |
+| 133,401 | 153.3 | 4,600 | 29.0 s |
+| 66,411 | 174.3 | 6,205 | 10.7 s |
 
-| Depth (tokens) | Flash-Next 131K | Qwen4 llama.cpp 131K |
-|---|---|---|
-| ~115K | 97.1 (114,800) | 54.8 (114,792) |
-| ~111K | 95.8 (111,342) | 55.3 (111,337) |
-| ~107K | 94.8 (106,926) | 56.4 (106,923) |
-| ~100K | 95.4 (100,528) | 57.9 (100,523) |
-| ~87K | 94.5 (86,849) | 61.5 (86,840) |
-| ~66K | 97.4 (66,650) | 64.5 (66,652) |
+**Inkling 2 Mini, UD-Q4_K_XL, 1M window** ([page](pages/inkling-2-mini-maya-rtx-3090.md))
 
-Both 3080 runs landed under their rung targets, so the counted prompt tokens are in parentheses. Flash-Next's points past 66K are one trial each, so read them as a band, not a climb.
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 1,015,652 | 6.5 | 412 | 2,462.1 s |
+| 523,547 | 15.6 | 535 | 979.2 s |
+| 262,192 | 28.2 | 626 | 418.8 s |
+| 133,401 | 57.8 | 692 | 192.9 s |
+| 66,410 | 77.9 | 732 | 90.7 s |
+
+**Inkling 2 Mini, UD-Q4_K_XL, 240K window** ([page](pages/inkling-2-mini-maya-rtx-3090.md))
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 237,154 | 74.6 | 1,362 | 174.2 s |
+| 133,401 | 89.4 | 1,637 | 81.5 s |
+| 66,410 | 101.8 | 1,881 | 35.3 s |
+
+#### 1× RTX 3080 20 GB (modded, 275 W cap)
+
+**Qwen4-35B-A3B, FITQ 3.20 bpw, 196K window** ([page](pages/qwen4-35b-a3b-fitq-rtx-3080.md))
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 173,214 | 156.3 | 2,633 | 66.0 s |
+| 128,258 | 234.4 † | 2,952 | 44.5 s |
+| 66,652 | 261.1 † | 2,797 | 23.9 s |
+
+#### 2× RTX 3080 20 GB (modded, 275 W cap)
+
+**Qwen3.8-Flash-Next, IQ3_XXS (GSQ-RCO), 131K window** ([page](pages/qwen3.8-flash-next-rtx-3080-pair.md))
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 114,800 | 97.1 | n/a | n/a |
+| 111,342 | 95.8 | n/a | n/a |
+| 106,926 | 94.8 | n/a | n/a |
+| 100,528 | 95.4 | n/a | n/a |
+| 86,849 | 94.5 | n/a | n/a |
+| 66,650 | 97.4 | n/a | n/a |
+
+**Qwen4-35B-A3B, UD-Q4_K_XL, 131K window** ([page](pages/qwen4-35b-a3b-llamacpp-rtx-3080-pair.md))
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 114,792 | 54.8 | n/a | n/a |
+| 111,337 | 55.3 | n/a | n/a |
+| 106,923 | 56.4 | n/a | n/a |
+| 100,523 | 57.9 | n/a | n/a |
+| 86,840 | 61.5 | n/a | n/a |
+| 66,652 | 64.5 | n/a | n/a |
+
+<!-- depth-tables:end -->
 
 Prefill and time to first token: Qwen4 on FITQ has them at every depth and they are cold (the prompt cache was 0.25 GiB and time to first token scaled with depth). Qwen4 on llama.cpp has none, because its prefix cache answered most of each prompt past 32K. Flash-Next's are filled through 32K only, for the same reason.
 
