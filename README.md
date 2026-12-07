@@ -69,6 +69,7 @@ Prefill and time to first token: Qwen4 on FITQ has them at every depth and they 
 - **One run per config.** Two trials per depth (Flash-Next's depths past 66K are one trial each, from the bisect). The prose spread between trials is under 6% on the Inkling runs. Two is still a small sample.
 - **Quality is from a different test.** The quality summary is a few words, and the link goes to the full battery results for that model in [jbrck/local-benchmarks](https://github.com/jbrck/local-benchmarks). `ctxspeed` itself scores nothing but speed. Scores across rows used different thinking settings, context sizes and hardware, and some carry footnotes (regraded MATH-500, capped GPQA items). Read the linked pages before ranking on quality.
 - **Qwen4 FITQ used a different filler and prompt.** The stock leg gave invalid trials on this model: it refused the writing-suite and IFBench text in the filler, and copied the wrong fragment on the copy task. The run wraps the leg ([scripts/ctxspeed_robust.py](scripts/ctxspeed_robust.py)), drops those two files from the filler, marks the copy target with PASSAGE lines and asks a different essay question. It also used four trials per depth, not two. Depth, seed, decode window and timing are unchanged. All 56 trials were valid. Do not stack its numbers on the other rows as if the prompts were identical.
+- **Unranked runs on badger-003.** Three earlier runs on the 3080 pair's cards are left out: Inkling FITQ 2.89 bpw at a 128K window and Qwen4 FITQ 3.20 bpw at 131K and 196K windows, each on one 3080 with the stock leg. Only 10 to 16 of their 22 to 32 trials were valid, and some prose medians sit above their own 512-token rate (261 tok/s at 65K against 175 at 512 on the 196K run), which means the valid trials are too few to trust. They are not a result. A rerun on the wrapped leg would replace them.
 - **Maya 240K and 1M are one model.** They are listed apart because the window changes the speed, not because they are two models.
 
 ## Files
@@ -77,7 +78,7 @@ Prefill and time to first token: Qwen4 on FITQ has them at every depth and they 
 - [Depth-test detail for the 3090 runs](https://github.com/jbrck/local-benchmarks/blob/main/hardware/rtx-3090/test/test_context-depth-speed.md) in local-benchmarks.
 - [METHOD.md](METHOD.md): how the test runs, the prompts verbatim, how a trial counts, how to reproduce it.
 - [data/context-speed.csv](data/context-speed.csv): every depth for every run (decode, prefill, time to first token, retention, copy ratio).
-- [data/raw/](data/raw/): the leg's result JSON for the four 3090 runs and the Flash-Next run, per-trial rows included. The raw JSON for Qwen4 on llama.cpp was not archived, so its rows come from the model page.
+- [data/raw/](data/raw/): the leg's result JSON for every ranked run, per-trial rows included.
 
 ## License
 

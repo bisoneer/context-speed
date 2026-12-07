@@ -85,8 +85,8 @@ PAGES = [
             "run": "qwen4-35b-a3b-131k",
             "label": "131K window",
             "setup": "llama.cpp (`qwen4exp` architecture, commit `59b7165`), UD-Q4_K_XL, 131,072 context, no drafter, q8_0 KV, flash attention, 4 slots unified, layer split `-ts 1,1`.",
-            "notes": "No raw JSON was archived for this run. The numbers come from its local-benchmarks page. Prefill and time to first token are not reported, because the prefix cache answered most of each prompt past 32K.",
-            "raw": None,
+            "notes": "Two trials per depth and one past 66K, though only one of the two at 512 was valid. Prefill and time to first token are not reported, because the prefix cache answered most of each prompt past 32K.",
+            "raw": "qwen4-35b-a3b-131k.json",
         }],
     },
 ]
