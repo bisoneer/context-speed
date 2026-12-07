@@ -75,16 +75,28 @@ PAGES = [
         "quality": "Speed only, no battery.",
         "runs": [{
             "run": "qwen4-35b-a3b-iq3xxs-262k-mtp-off",
-            "label": "262K window, no drafter",
+            "label": "262K window, q8_0 KV, no drafter",
             "setup": "llama.cpp master build, UD-IQ3_XXS (17.2 GB model file, with the 11.5 GB n-gram table shard kept off the GPU), 262,144 context, all layers on GPU, flash attention on, q8_0 KV, one slot, prompt cache off (`--no-cache-prompt -cram 0`), reasoning off. Stock `ctxspeed` leg (seed 42, cap 1,024), battery commit `3f704af`, two trials per depth.",
             "notes": "All 12 prose trials were valid. The server took every rung its window allows, so 230,104 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Copy-task trials missed their target length and are dropped, except one at 32K.",
             "raw": "qwen4-35b-a3b-iq3xxs-262k-mtp-off.json",
         }, {
             "run": "qwen4-35b-a3b-iq3xxs-262k-mtp-on",
-            "label": "262K window, MTP drafting",
+            "label": "262K window, q8_0 KV, MTP drafting",
             "setup": "Same server and flags as the run above, plus MTP drafting from a separate Q8_0 MTP GGUF (`-md ... --spec-type draft-mtp --spec-draft-n-max 2`). Battery commit `3f704af`, two trials per depth.",
             "notes": "MTP gains +4% to +30% in decode. The gain is largest at short prompts and shrinks with depth (+30% at 512 tokens, +4% at 230,104), the opposite of the 2× RTX 3080 run. The 512-token trial 2 read 177 tok/s against 119 on trial 1, so the 512 median is noisy. Prefill runs 8% to 12% slower than without MTP. Copy-task trials missed their target length and are dropped, except two at 32K and one at 65K.",
             "raw": "qwen4-35b-a3b-iq3xxs-262k-mtp-on.json",
+        }, {
+            "run": "qwen4-35b-a3b-iq3xxs-262k-q4kv-mtp-off",
+            "label": "262K window, q4_0 KV, no drafter",
+            "setup": "Same server as the first run with the KV cache set to q4_0 (`-ctk q4_0 -ctv q4_0`) instead of q8_0. Battery commit `3f704af`, two trials per depth.",
+            "notes": "All 12 prose trials were valid. The smaller cache costs a lot at depth: 54.0 tok/s at 133,055 tokens against 92.8 on q8_0, and 38.9 against 84.2 at 230,104. Prefill matches q8_0 within 1%. Copy-task trials mostly missed their target length and are dropped.",
+            "raw": "qwen4-35b-a3b-iq3xxs-262k-q4kv-mtp-off.json",
+        }, {
+            "run": "qwen4-35b-a3b-iq3xxs-262k-q4kv-mtp-on",
+            "label": "262K window, q4_0 KV, MTP drafting",
+            "setup": "Same as the run above plus MTP drafting from the separate Q8_0 MTP GGUF. Battery commit `3f704af`, two trials per depth.",
+            "notes": "MTP gains grow with depth on the q4_0 cache, from +13% at 7,640 tokens to +66% at 230,104 (64.5 against 38.9 tok/s). From 60K tokens up, the q4_0 cache with MTP decodes slower than q8_0 without MTP (98.3 against 101.4 tok/s at 60K, 64.5 against 84.2 at 230K). Mean draft acceptance was 57%. All 12 prose trials were valid.",
+            "raw": "qwen4-35b-a3b-iq3xxs-262k-q4kv-mtp-on.json",
         }],
     },
     {
