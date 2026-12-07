@@ -116,3 +116,26 @@ mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama
 mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,65536,59159,2,2,77.3,0.84,925,64.0,1.0
 mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,131072,131406,1,2,71.4,0.776,686,191.5,1.0
 mirai-s-qwen3.8-27b-262k,Mirai S Qwen3.8-27B,"2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,253106,256554,2,2,60.0,0.652,472,543.5,1.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-off,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,512,520,2,2,113.9,1.0,1865,0.3,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-off,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,8192,7640,2,2,108.7,0.954,3450,2.2,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-off,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,32768,31898,2,2,105.8,0.929,3201,10.5,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-off,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,65536,60342,2,2,101.4,0.89,3193,18.9,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-off,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,131072,133055,2,2,92.8,0.815,3039,43.8,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-off,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,prose,253213,230104,2,2,84.2,0.739,2812,81.9,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-off,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, no drafter",RTX 3090 24 GB,copy,32768,34557,1,2,105.4,1.0,3197,10.8,0.1
+qwen4-35b-a3b-iq3xxs-262k-mtp-on,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,512,520,2,2,148.3,1.0,1648,0.3,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-on,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,8192,7640,2,2,118.7,0.8,3122,2.5,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-on,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,32768,31898,2,2,118.0,0.796,2924,11.5,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-on,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,65536,60342,2,2,110.1,0.742,2925,20.7,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-on,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,131072,133055,2,2,100.4,0.677,2758,48.3,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-on,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,prose,253213,230104,2,2,87.9,0.593,2523,91.1,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-on,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,32768,33910,2,2,131.9,1.0,2915,11.8,0.0
+qwen4-35b-a3b-iq3xxs-262k-mtp-on,Qwen4-35B-A3B,"UD-IQ3_XXS, llama.cpp, 262K window, MTP drafting",RTX 3090 24 GB,copy,65536,59234,1,2,128.1,0.971,2922,20.3,0.0
+qwen4-35b-a3b-131k-mtp,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting",2x RTX 3080 20 GB (modded),prose,512,520,2,2,110.7,1.0,937,0.6,0.0
+qwen4-35b-a3b-131k-mtp,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting",2x RTX 3080 20 GB (modded),prose,8192,7640,2,2,107.3,0.969,2883,2.6,0.0
+qwen4-35b-a3b-131k-mtp,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting",2x RTX 3080 20 GB (modded),prose,32768,31898,2,2,94.8,0.856,2783,12.1,0.0
+qwen4-35b-a3b-131k-mtp,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting",2x RTX 3080 20 GB (modded),prose,65536,60342,2,2,84.6,0.764,2740,22.0,0.0
+qwen4-35b-a3b-131k-mtp,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting",2x RTX 3080 20 GB (modded),prose,126073,113896,2,2,70.2,0.634,2628,43.4,0.0
+qwen4-35b-a3b-131k-mtp,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting",2x RTX 3080 20 GB (modded),copy,512,503,1,2,123.6,1.0,1195,0.4,0.0
+qwen4-35b-a3b-131k-mtp,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting",2x RTX 3080 20 GB (modded),copy,32768,34557,1,2,106.6,0.862,2815,12.3,0.0
+qwen4-35b-a3b-131k-mtp,Qwen4-35B-A3B,"UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting",2x RTX 3080 20 GB (modded),copy,65536,59234,1,2,98.6,0.798,2756,21.5,0.0

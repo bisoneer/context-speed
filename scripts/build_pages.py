@@ -69,6 +69,25 @@ PAGES = [
         }],
     },
     {
+        "slug": "qwen4-35b-a3b-iq3xxs-rtx-3090",
+        "title": "Qwen4-35B-A3B, UD-IQ3_XXS on llama.cpp, RTX 3090",
+        "gpu": GPU_3090,
+        "quality": "Speed only, no battery.",
+        "runs": [{
+            "run": "qwen4-35b-a3b-iq3xxs-262k-mtp-off",
+            "label": "262K window, no drafter",
+            "setup": "llama.cpp master build, UD-IQ3_XXS (17.2 GB model file, with the 11.5 GB n-gram table shard kept off the GPU), 262,144 context, all layers on GPU, flash attention on, q8_0 KV, one slot, prompt cache off (`--no-cache-prompt -cram 0`), reasoning off. Stock `ctxspeed` leg (seed 42, cap 1,024), battery commit `3f704af`, two trials per depth.",
+            "notes": "All 12 prose trials were valid. The server took every rung its window allows, so 230,104 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Copy-task trials missed their target length and are dropped, except one at 32K.",
+            "raw": "qwen4-35b-a3b-iq3xxs-262k-mtp-off.json",
+        }, {
+            "run": "qwen4-35b-a3b-iq3xxs-262k-mtp-on",
+            "label": "262K window, MTP drafting",
+            "setup": "Same server and flags as the run above, plus MTP drafting from a separate Q8_0 MTP GGUF (`-md ... --spec-type draft-mtp --spec-draft-n-max 2`). Battery commit `3f704af`, two trials per depth.",
+            "notes": "MTP gains +4% to +30% in decode. The gain is largest at short prompts and shrinks with depth (+30% at 512 tokens, +4% at 230,104), the opposite of the 2× RTX 3080 run. The 512-token trial 2 read 177 tok/s against 119 on trial 1, so the 512 median is noisy. Prefill runs 8% to 12% slower than without MTP. Copy-task trials missed their target length and are dropped, except two at 32K and one at 65K.",
+            "raw": "qwen4-35b-a3b-iq3xxs-262k-mtp-on.json",
+        }],
+    },
+    {
         "slug": "lfm2.5-24b-a2b-rtx-3090",
         "title": "LFM2.5-24B-A2B, Q4_K_M on RTX 3090",
         "gpu": GPU_3090,
@@ -142,6 +161,12 @@ PAGES = [
             "setup": "llama.cpp (`qwen4exp` architecture, commit `59b7165`), UD-Q4_K_XL, 131,072 context, no drafter, q8_0 KV, flash attention, 4 slots unified, layer split `-ts 1,1`.",
             "notes": "Two trials per depth, all valid. The server took every rung its window allows, so 113,896 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Battery commit `3f704af` seeds every prompt by depth, so no rung reuses a cached prefix.",
             "raw": "qwen4-35b-a3b-131k.json",
+        }, {
+            "run": "qwen4-35b-a3b-131k-mtp",
+            "label": "131K window, MTP drafting",
+            "setup": "Same server as the run above (llama.cpp commit `59b7165`, UD-Q4_K_XL, 131,072 context, q8_0 KV, flash attention, layer split `-ts 1,1`) with `--spec-type draft-mtp --spec-draft-n-max 2`. The GGUF is the 3 December file with the MTP head inside it. Battery commit `3f704af`, two trials per depth.",
+            "notes": "Decode gains grow with depth, from +8% at 520 tokens to +27% at 113,896 (70.2 against 55.1 tok/s). Mean draft acceptance was 50.6%. From 8K up, prefill runs 18% to 21% slower than the run above. The server took every rung its window allows, so 113,896 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Most copy-task trials missed their target length and are dropped. Three copy rungs (512, 32K, 65K) kept one valid trial each.",
+            "raw": "qwen4-35b-a3b-131k-mtp.json",
         }],
     },
 ]
