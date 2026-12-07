@@ -86,3 +86,17 @@ qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFo
 qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),copy,65536,66453,2,2,164.9,0.712,2687.1,24.7,0.0
 qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),copy,131072,135171,1,2,175.9,0.76,2515.1,53.7,0.1
 qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080,Qwen4-35B-A3B,"FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter",RTX 3080 20 GB (modded),copy,189643,170706,1,2,451.1,1.949,2439.3,70.0,1.0
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,prose,512,529,1,2,175.5,1.0,5371.9,0.1,0.0
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,prose,8192,8194,2,2,184.5,1.051,8582.1,1.0,0.0
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,prose,32768,33138,2,2,175.3,0.999,7524.0,4.4,0.0
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,prose,65536,66411,2,2,162.6,0.926,6224.8,10.7,0.0
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,prose,131072,133401,2,2,153.6,0.875,4636.1,28.8,0.0
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,prose,262144,262188,2,2,131.4,0.749,3121.0,84.0,0.0
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,prose,507500,505258,2,2,94.8,0.54,1923.2,262.7,0.0
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,512,502,2,2,425.1,1.0,5151.1,0.1,0.6
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,8192,8012,2,2,289.8,0.682,8719.2,0.9,0.3
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,32768,31581,2,2,276.3,0.65,7527.0,4.2,0.2
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,65536,65459,2,2,307.4,0.723,6245.8,10.5,0.4
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,131072,130944,2,2,246.4,0.58,4684.4,28.0,0.2
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,262144,263294,2,2,224.3,0.528,3107.9,84.7,0.3
+inkling-2-mini-fitq-512k,Inkling 2 Mini,"FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter",RTX 3090 24 GB,copy,507500,505157,2,2,211.6,0.498,1926.4,262.2,0.4

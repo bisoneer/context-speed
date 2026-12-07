@@ -12,14 +12,15 @@ Percentages are decode at that prompt over decode at the shortest prompt.
 
 ### RTX 3090 24 GB (300 W cap)
 
-Ranked at 131K tokens, the deepest rung all four runs share.
+Ranked at 131K tokens, the deepest rung all five runs share.
 
 | Rank | Model | Config | Decode @ 131K | Deepest prompt | Decode @ deepest | Quality |
 |---|---|---|---|---|---|---|
 | **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3090.md)** | FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler | **163.1** | 516,986 | 147.2 (79%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3090.md) |
-| 2 | [Inkling 2 Mini](pages/inkling-2-mini-fitq-rtx-3090.md) | FITQ 2.89 bpw, TensorFold, 256K window, DFlash2 drafter | 153.3 | 253,580 | 129.1 (70%) | Good coder, loops often. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
-| 3 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 240K window, drafter on | 89.4 | 237,154 | 74.6 (60%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
-| 4 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 1M window, drafter on | 57.8 | 1,015,652 | 6.5 (7%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
+| 2 | [Inkling 2 Mini](pages/inkling-2-mini-fitq-rtx-3090.md) | FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter | 153.6 | 505,258 | 94.8 (54%) | Good coder, loops often. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
+| 3 | [Inkling 2 Mini](pages/inkling-2-mini-fitq-rtx-3090.md) | FITQ 2.89 bpw, TensorFold, 256K window, DFlash2 drafter | 153.3 | 253,580 | 129.1 (70%) | Good coder, loops often. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
+| 4 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 240K window, drafter on | 89.4 | 237,154 | 74.6 (60%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
+| 5 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 1M window, drafter on | 57.8 | 1,015,652 | 6.5 (7%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
 
 ### 1× RTX 3080 20 GB (modded, 275 W cap)
 
@@ -66,6 +67,15 @@ Each table is one run, prompts of 60K tokens and longer. Prompt tokens are what 
 | 253,580 | 129.1 | 3,186 | 79.6 s |
 | 133,401 | 153.3 | 4,600 | 29.0 s |
 | 66,411 | 174.3 | 6,205 | 10.7 s |
+
+**Inkling 2 Mini, FITQ 2.89 bpw, 512K window** ([page](pages/inkling-2-mini-fitq-rtx-3090.md))
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 505,258 | 94.8 | 1,923 | 262.7 s |
+| 262,188 | 131.4 | 3,121 | 84.0 s |
+| 133,401 | 153.6 | 4,636 | 28.8 s |
+| 66,411 | 162.6 | 6,225 | 10.7 s |
 
 **Inkling 2 Mini, UD-Q4_K_XL, 1M window** ([page](pages/inkling-2-mini-maya-rtx-3090.md))
 
@@ -125,8 +135,8 @@ Prefill and time to first token: Qwen4 on FITQ has them at every depth and they 
 
 ## What this does and does not tell you
 
-- **Hardware differs.** Four runs are one RTX 3090 at a 300 W limit. Flash-Next and Qwen4 on llama.cpp are two modded RTX 3080 20 GB cards at 275 W, each on its own engine and split. The tables are split by GPU for that reason. Do not read a 3080 row against a 3090 row as a statement about the model. It is a statement about that setup.
-- **Speculation flatters the drafter rows.** The three Inkling runs, Qwen4 FITQ and Flash-Next have a drafter on. Qwen4 on llama.cpp has none. The prose task makes the drafter's job hard, but it still gets something. Treat the gap to Qwen4 as partly the drafter.
+- **Hardware differs.** Five runs are one RTX 3090 at a 300 W limit. Flash-Next and Qwen4 on llama.cpp are two modded RTX 3080 20 GB cards at 275 W, each on its own engine and split. The tables are split by GPU for that reason. Do not read a 3080 row against a 3090 row as a statement about the model. It is a statement about that setup.
+- **Speculation flatters the drafter rows.** The four Inkling runs, Qwen4 FITQ and Flash-Next have a drafter on. Qwen4 on llama.cpp has none. The prose task makes the drafter's job hard, but it still gets something. Treat the gap to Qwen4 as partly the drafter.
 - **The deepest prompt is a window, not a limit.** Every run stopped at the window the server was launched with. On Flash-Next one trial overshot the 131,072 window by 444 tokens and the server refused it, so its climb ended one rung early and bisected below. No run failed on hardware. The hardware ceiling is past every number in the table and unmeasured.
 - **One run per config.** Two trials per depth (Flash-Next's depths past 66K are one trial each, from the bisect). The prose spread between trials is under 6% on the Inkling runs. Two is still a small sample.
 - **Quality is from a different test.** The quality summary is a few words, and the link goes to the full battery results for that model in [jbrck/local-benchmarks](https://github.com/jbrck/local-benchmarks). `ctxspeed` itself scores nothing but speed. Scores across rows used different thinking settings, context sizes and hardware, and some carry footnotes (regraded MATH-500, capped GPQA items). Read the linked pages before ranking on quality.

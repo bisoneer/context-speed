@@ -40,6 +40,13 @@ PAGES = [
             "setup": "TensorFold `420bd93-sm86`, FITQ 2.89 bpw, 262,144 context, DFlash2 drafter, int8 KV.",
             "notes": "The server took every rung its window allows, so 253K is the window, not the limit. Two trials per depth.",
             "raw": "inkling-2-mini-fitq-256k.json",
+        },
+        {
+            "run": "inkling-2-mini-fitq-512k",
+            "label": "512K window",
+            "setup": "TensorFold `420bd93-sm86`, FITQ 2.89 bpw, 524,288 context, DFlash2 drafter, int8 KV, 0.25 GiB prompt cache, one stream, thinking off, temperature 0. Stock `ctxspeed` leg (seed 42, cap 1,024), two trials per depth. The model takes 20.2 GiB, which leaves 1.6 GiB free at this window.",
+            "notes": "A 1,048,576 window ran out of memory on load, so 512K is the largest window that fits on this card. The server took every rung its window allows, so 505K is the window, not the limit. 27 of 28 trials were valid (the 512-token prose trial 1 ran long and was dropped).",
+            "raw": "inkling-2-mini-fitq-512k.json",
         }],
     },
     {
