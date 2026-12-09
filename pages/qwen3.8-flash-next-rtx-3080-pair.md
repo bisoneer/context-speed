@@ -40,7 +40,7 @@ Raw result: [data/raw/qwen3.8-flash-next-iq3xxs-131k.json](../data/raw/qwen3.8-f
 
 ## Quality
 
-Strong reasoning, weak IFBench. [Full results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen3.8-flash-next-gsq-rco.md).
+Strong reasoning, weak IFBench. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen3.8-flash-next-gsq-rco.md).
 
 ---
 

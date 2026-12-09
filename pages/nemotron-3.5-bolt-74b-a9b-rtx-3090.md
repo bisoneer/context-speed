@@ -42,7 +42,7 @@ Raw result: [data/raw/nemotron-3.5-bolt-74b-a9b-262k.json](../data/raw/nemotron-
 
 ## Quality
 
-Strong reasoning, tool-gate fail. [Full results](https://github.com/jbrck/local-benchmarks/blob/main/models/nemotron-3.5-bolt-74b-a9b.md).
+Strong reasoning, tool-gate fail. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/nemotron-3.5-bolt-74b-a9b.md).
 
 ---
 

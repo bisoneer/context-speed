@@ -7,7 +7,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LB = "https://github.com/jbrck/local-benchmarks/blob/main/"
+LB = "https://github.com/bisoneer/local-benchmarks/blob/main/"
 
 GPU_3090 = "RTX 3090 24 GB (300 W cap)"
 GPU_3080 = "2× RTX 3080 20 GB (modded, 275 W cap)"

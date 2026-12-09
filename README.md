@@ -2,7 +2,7 @@
 
 How fast a local model decodes as the prompt gets longer, and how long a prompt the server will take.
 
-Every model here ran the `ctxspeed` leg of [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). Same seed and request shape at every depth, and only the number of tokens already in context changes. One run (Qwen4 FITQ) used a wrapper with a different filler and prompt, flagged in its row and the caveats. Full method: [METHOD.md](METHOD.md).
+Every model here ran the `ctxspeed` leg of [bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery). Same seed and request shape at every depth, and only the number of tokens already in context changes. One run (Qwen4 FITQ) used a wrapper with a different filler and prompt, flagged in its row and the caveats. Full method: [METHOD.md](METHOD.md).
 
 ## Ranking
 
@@ -17,16 +17,16 @@ Ranked at 131K tokens, the deepest rung all eleven runs share. Nemotron's 131K r
 | Rank | Model | Config | Decode @ 131K | Deepest prompt | Decode @ deepest | Quality |
 |---|---|---|---|---|---|---|
 | **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3090.md)** | FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler | **163.1** | 516,986 | 147.2 (79%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3090.md) |
-| 2 | [Inkling 2 Mini](pages/inkling-2-mini-fitq-rtx-3090.md) | FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter | 153.6 | 505,258 | 94.8 (54%) | Good coder, loops often. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
-| 3 | [LFM2.5-24B-A2B](pages/lfm2.5-24b-a2b-rtx-3090.md) | Q4_K_M, llama.cpp, 131K window, no drafter | 123.2 | 117,249 | 123.2 (62%) | Fast, best IFEval, weak knowledge. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/lfm2.5-24b-a2b.md) |
+| 2 | [Inkling 2 Mini](pages/inkling-2-mini-fitq-rtx-3090.md) | FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter | 153.6 | 505,258 | 94.8 (54%) | Good coder, loops often. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
+| 3 | [LFM2.5-24B-A2B](pages/lfm2.5-24b-a2b-rtx-3090.md) | Q4_K_M, llama.cpp, 131K window, no drafter | 123.2 | 117,249 | 123.2 (62%) | Fast, best IFEval, weak knowledge. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/lfm2.5-24b-a2b.md) |
 | 4 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) | UD-IQ3_XXS, llama.cpp, 262K window, q8_0 KV, MTP drafting | 100.4 | 230,104 | 87.9 (59%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) |
 | 5 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) | UD-IQ3_XXS, llama.cpp, 262K window, q8_0 KV, no drafter | 92.8 | 230,104 | 84.2 (74%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) |
-| 6 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 240K window, drafter on | 89.4 | 237,154 | 74.6 (60%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
+| 6 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 240K window, drafter on | 89.4 | 237,154 | 74.6 (60%) | Good coder, tool-gate fail. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
 | 7 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) | UD-IQ3_XXS, llama.cpp, 262K window, q4_0 KV, MTP drafting | 80.6 | 230,104 | 64.5 (44%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) |
-| 8 | [Nemotron 3.5 Bolt 74B-A9B](pages/nemotron-3.5-bolt-74b-a9b-rtx-3090.md) | IQ2_XXS, llama.cpp, 262K window, no drafter | 74.8 | 232,797 | 67.9 (80%) | Strong reasoning, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/nemotron-3.5-bolt-74b-a9b.md) |
-| 9 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 1M window, drafter on | 57.8 | 1,015,652 | 6.5 (7%) | Good coder, tool-gate fail. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
+| 8 | [Nemotron 3.5 Bolt 74B-A9B](pages/nemotron-3.5-bolt-74b-a9b-rtx-3090.md) | IQ2_XXS, llama.cpp, 262K window, no drafter | 74.8 | 232,797 | 67.9 (80%) | Strong reasoning, tool-gate fail. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/nemotron-3.5-bolt-74b-a9b.md) |
+| 9 | [Inkling 2 Mini](pages/inkling-2-mini-maya-rtx-3090.md) | UD-Q4_K_XL, Project Maya, 1M window, drafter on | 57.8 | 1,015,652 | 6.5 (7%) | Good coder, tool-gate fail. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-maya.md) |
 | 10 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) | UD-IQ3_XXS, llama.cpp, 262K window, q4_0 KV, no drafter | 54.0 | 230,104 | 38.9 (35%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) |
-| 11 | [Mirai S Qwen3.8-27B](pages/mirai-s-qwen3.8-27b-rtx-3090.md) | 2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting | 50.5 | 243,871 | 43.0 (63%) | Best all-round, finished LiveCodeBench. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/mirai-s-qwen3-8-27b.md) |
+| 11 | [Mirai S Qwen3.8-27B](pages/mirai-s-qwen3.8-27b-rtx-3090.md) | 2.4 bpw trellis, Mirai S-ada llama.cpp, 262K window, MTP drafting | 50.5 | 243,871 | 43.0 (63%) | Best all-round, finished LiveCodeBench. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/mirai-s-qwen3-8-27b.md) |
 
 ### 1× RTX 3080 20 GB (modded, 275 W cap)
 
@@ -44,9 +44,9 @@ Ranked at about 115K tokens, the deepest prompt all three runs reached. All stop
 
 | Rank | Model | Config | Decode @ 115K | Deepest prompt | Quality |
 |---|---|---|---|---|---|
-| **1** | **[Qwen3.8-Flash-Next](pages/qwen3.8-flash-next-rtx-3080-pair.md)** | IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2 drafter | **93.7 (86%)** | 115,606 | Strong reasoning, weak IFBench. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen3.8-flash-next-gsq-rco.md) |
-| 2 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-llamacpp-rtx-3080-pair.md) | UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting, layer split | 70.2 (63%) | 113,896 | Top coder, weak formatting. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
-| 3 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-llamacpp-rtx-3080-pair.md) | UD-Q4_K_XL, llama.cpp, 131K window, no drafter, layer split | 55.1 (54%) | 113,896 | Top coder, weak formatting. [Results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
+| **1** | **[Qwen3.8-Flash-Next](pages/qwen3.8-flash-next-rtx-3080-pair.md)** | IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2 drafter | **93.7 (86%)** | 115,606 | Strong reasoning, weak IFBench. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen3.8-flash-next-gsq-rco.md) |
+| 2 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-llamacpp-rtx-3080-pair.md) | UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting, layer split | 70.2 (63%) | 113,896 | Top coder, weak formatting. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
+| 3 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-llamacpp-rtx-3080-pair.md) | UD-Q4_K_XL, llama.cpp, 131K window, no drafter, layer split | 55.1 (54%) | 113,896 | Top coder, weak formatting. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
 
 Translation: on the 3090, Qwen4 on FITQ leads at 131K (163 tok/s) and still decodes 147 tok/s (79%) at 517K, the best of the three runs that reached half a million. It did that on a modified filler, so read it as the same card and a different prompt (see the caveats). Inkling FITQ is second at 131K (154 tok/s) and holds 54% of its rate at 505K. Maya on the 1M window shows what a bigger window costs on the same card: 58 tok/s at 131K, 28 at 262K, 6.5 at 1M. Cause not confirmed. GPU memory use was about the same on both windows, so part of the cache likely spills to system RAM. On the 3080 pair, Flash-Next holds 86% out to 115K (94 tok/s) while Qwen4 on llama.cpp drops to 55 (54%), or 70 (63%) with MTP. That gap is partly the drafter. Qwen4 IQ3_XXS on the 3090 is the best MTP case at 131K, 100 tok/s against 93 without, but the gain shrinks with depth (+4% at 230K). A q4_0 cache flips that: MTP gains +66% at 230K, but from 60K up even q4_0 with MTP decodes slower than q8_0 without it (65 against 84 tok/s at 230K), so the cache costs more than the drafter returns.
 
@@ -192,7 +192,7 @@ Prefill and time to first token are the slowest valid trial at each depth. Batte
 - **Speculation flatters the drafter rows.** The three Inkling runs, both Qwen4 FITQ runs and Flash-Next have a drafter on. The MTP pairs show what a built-in drafter adds on the same card: +4% to +30% decode on the 3090 with a q8_0 cache (largest at short prompts), +13% to +66% with a q4_0 cache (largest at depth) and +8% to +27% on the 3080 pair (largest at depth). Three Qwen4 llama.cpp runs have none (UD-Q4_K_XL, and UD-IQ3_XXS on q8_0 and q4_0 caches). Mirai S and the three Qwen4 MTP runs use MTP drafting. The prose task makes the drafter's job hard, but it still gets something. Treat the gap to Qwen4 as partly the drafter.
 - **The deepest prompt is a window, not a limit.** Every run stopped at the window the server was launched with. No run failed on hardware. The hardware ceiling is past every number in the table and unmeasured.
 - **One run per config.** Two trials per depth (Qwen4 FITQ on the 3090 used four). The prose spread between trials is under 6% on the Inkling runs. Two is still a small sample.
-- **Quality is from a different test.** The quality summary is a few words, and the link goes to the full battery results for that model in [jbrck/local-benchmarks](https://github.com/jbrck/local-benchmarks). `ctxspeed` itself scores nothing but speed. Scores across rows used different thinking settings, context sizes and hardware, and some carry footnotes (regraded MATH-500, capped GPQA items). Read the linked pages before ranking on quality.
+- **Quality is from a different test.** The quality summary is a few words, and the link goes to the full battery results for that model in [bisoneer/local-benchmarks](https://github.com/bisoneer/local-benchmarks). `ctxspeed` itself scores nothing but speed. Scores across rows used different thinking settings, context sizes and hardware, and some carry footnotes (regraded MATH-500, capped GPQA items). Read the linked pages before ranking on quality.
 - **Qwen4 FITQ used a different filler and prompt.** The stock leg gave invalid trials on this model: it refused the writing-suite and IFBench text in the filler, and copied the wrong fragment on the copy task. The run wraps the leg ([scripts/ctxspeed_robust.py](scripts/ctxspeed_robust.py)), drops those two files from the filler, marks the copy target with PASSAGE lines and asks a different essay question. It also used four trials per depth, not two. Depth, seed, decode window and timing are unchanged. All 56 trials were valid. Do not stack its numbers on the other rows as if the prompts were identical.
 - **One 3080 run is weak.** Qwen4 FITQ on 1× RTX 3080 used the stock leg, and only 15 of 24 trials were valid. Its 173K point had both trials valid. Its 66K and 131K medians are flagged. Two other single-3080 runs are left out: Inkling FITQ at 128K (no valid prose past 65K) and Qwen4 FITQ at 131K (10 of 22 valid, no prose point past 107K). A rerun on the wrapped leg would replace all three.
 - **Maya 240K and 1M are one model.** They are listed apart because the window changes the speed, not because they are two models.
@@ -200,7 +200,7 @@ Prefill and time to first token are the slowest valid trial at each depth. Batte
 ## Files
 
 - [pages/](pages/): one page per model and GPU, longest prompt first. Rebuilt from the CSV by [scripts/build_pages.py](scripts/build_pages.py).
-- [Depth-test detail for the 3090 runs](https://github.com/jbrck/local-benchmarks/blob/main/hardware/rtx-3090/test/test_context-depth-speed.md) in local-benchmarks.
+- [Depth-test detail for the 3090 runs](https://github.com/bisoneer/local-benchmarks/blob/main/hardware/rtx-3090/test/test_context-depth-speed.md) in local-benchmarks.
 - [METHOD.md](METHOD.md): how the test runs, the prompts verbatim, how a trial counts, how to reproduce it.
 - [data/context-speed.csv](data/context-speed.csv): every depth for every run (decode, prefill, time to first token, retention, copy ratio).
 - [data/raw/](data/raw/): the leg's result JSON for every ranked run, per-trial rows included.
@@ -209,4 +209,4 @@ Prefill and time to first token are the slowest valid trial at each depth. Batte
 
 Prose and data are [CC BY 4.0](LICENSE). © 2026 Justin Brock. If you cite this work:
 
-> Justin Brock, *Context Speed*, 2026. https://github.com/jbrck/context-speed
+> Justin Brock, *Context Speed*, 2026. https://github.com/bisoneer/context-speed

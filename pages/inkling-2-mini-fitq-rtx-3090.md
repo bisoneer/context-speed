@@ -44,7 +44,7 @@ Raw result: [data/raw/inkling-2-mini-fitq-512k.json](../data/raw/inkling-2-mini-
 
 ## Quality
 
-Good coder, loops often. [Full results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md).
+Good coder, loops often. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md).
 
 ---
 

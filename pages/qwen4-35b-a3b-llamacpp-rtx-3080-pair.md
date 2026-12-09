@@ -68,7 +68,7 @@ Raw result: [data/raw/qwen4-35b-a3b-131k-mtp.json](../data/raw/qwen4-35b-a3b-131
 
 ## Quality
 
-Top coder, weak formatting. [Full results](https://github.com/jbrck/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md).
+Top coder, weak formatting. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md).
 
 ---
 

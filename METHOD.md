@@ -1,6 +1,6 @@
 # Method
 
-One leg, one question: how many tokens per second does the model decode when N tokens are already in context. Source: [`scripts/ctxspeed_bench.py`](https://github.com/jbrck/local-model-battery/blob/main/scripts/ctxspeed_bench.py) in [jbrck/local-model-battery](https://github.com/jbrck/local-model-battery). The 3090 runs used commit `de5596c`.
+One leg, one question: how many tokens per second does the model decode when N tokens are already in context. Source: [`scripts/ctxspeed_bench.py`](https://github.com/bisoneer/local-model-battery/blob/main/scripts/ctxspeed_bench.py) in [bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery). The 3090 runs used commit `de5596c`.
 
 ## What stays fixed
 
@@ -97,7 +97,7 @@ Every run in this repo stopped at `served_window`: every rung the window allows 
 ## Reproduce it
 
 ```bash
-git clone https://github.com/jbrck/local-model-battery.git
+git clone https://github.com/bisoneer/local-model-battery.git
 cd local-model-battery
 ./setup.sh
 python3 scripts/ctxspeed_bench.py \

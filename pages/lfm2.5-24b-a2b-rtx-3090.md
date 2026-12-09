@@ -40,7 +40,7 @@ Raw result: [data/raw/lfm2.5-24b-a2b-131k.json](../data/raw/lfm2.5-24b-a2b-131k.
 
 ## Quality
 
-Fast, best IFEval, weak knowledge. [Full results](https://github.com/jbrck/local-benchmarks/blob/main/models/lfm2.5-24b-a2b.md).
+Fast, best IFEval, weak knowledge. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/lfm2.5-24b-a2b.md).
 
 ---
 

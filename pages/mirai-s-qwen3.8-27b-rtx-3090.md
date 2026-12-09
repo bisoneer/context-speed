@@ -42,7 +42,7 @@ Raw result: [data/raw/mirai-s-qwen3.8-27b-262k.json](../data/raw/mirai-s-qwen3.8
 
 ## Quality
 
-Best all-round, finished LiveCodeBench. [Full results](https://github.com/jbrck/local-benchmarks/blob/main/models/mirai-s-qwen3-8-27b.md).
+Best all-round, finished LiveCodeBench. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/mirai-s-qwen3-8-27b.md).
 
 ---
 

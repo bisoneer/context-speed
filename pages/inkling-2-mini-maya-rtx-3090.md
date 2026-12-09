@@ -81,7 +81,7 @@ Raw result: [data/raw/inkling-2-mini-maya-240k.json](../data/raw/inkling-2-mini-
 
 ## Quality
 
-Good coder, tool-gate fail. [Full results](https://github.com/jbrck/local-benchmarks/blob/main/models/inkling-2-mini-maya.md).
+Good coder, tool-gate fail. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-maya.md).
 
 ---
 
