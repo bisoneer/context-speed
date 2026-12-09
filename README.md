@@ -207,6 +207,6 @@ Prefill and time to first token are the slowest valid trial at each depth. Batte
 
 ## License
 
-Prose and data are [CC BY 4.0](LICENSE). © 2026 Justin Brock. If you cite this work:
+Prose and data are [CC BY 4.0](LICENSE). © 2026 bisoneer. If you cite this work:
 
-> Justin Brock, *Context Speed*, 2026. https://github.com/bisoneer/context-speed
+> bisoneer, *Context Speed*, 2026. https://github.com/bisoneer/context-speed
