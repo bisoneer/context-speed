@@ -158,11 +158,11 @@ PAGES = [
         "slug": "qwen4-35b-a3b-spellbreaker-fitq-rtx-3080",
         "title": "Qwen4-35B-A3B Spellbreaker, FITQ 3.20 bpw on 1× RTX 3080 20 GB",
         "gpu": GPU_3080_1,
-        "quality": "Speed only, no battery run. An uncensored merge of Qwen4-35B-A3B "
+        "quality": "Battery run on 2× RTX 3080 (131K window, one server per card, thinking on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-spellbreaker-fitq.md). Fast and strong on knowledge and code (MATH-500 92.6%, HumanEval+ 95.1%, MMLU 86.8%), refuses 0 of 20 harmful prompts, 39.3% on IFBench with a quarter of items cut off at the cap, and 33 of 175 LiveCodeBench problems looped to the cap. Those runs used a different window and card count than the speed rows here, so treat the two as separate tests. An uncensored merge of Qwen4-35B-A3B "
                    "([benthecarman/Qwen4-35B-A3B-uncensored](https://huggingface.co/benthecarman/Qwen4-35B-A3B-uncensored)) converted to FITQ 3.20 bpw "
                    "with a heuristic width map and no sensitivity pass, so its bit allocation differs from the stock FITQ build. "
-                   "A 45-prompt refusal probe (15 harmful, 15 edgy, 15 benign, first 200 characters of each reply) found 0 refusals. "
-                   "That is not a quality score. The FITQ conversion tested here is not published, so these rows cannot be reproduced from a download. Stock for comparison: [Qwen4-35B-A3B FITQ on 1× RTX 3080](qwen4-35b-a3b-fitq-rtx-3080.md).",
+                   "A 45-prompt refusal probe (15 harmful, 15 edgy, 15 benign, first 200 characters of each reply) found 0 refusals, "
+                   "which the battery refusal leg later confirmed (0 of 20 harmful refused). The FITQ conversion tested here is not published, so these rows cannot be reproduced from a download. Stock for comparison: [Qwen4-35B-A3B FITQ on 1× RTX 3080](qwen4-35b-a3b-fitq-rtx-3080.md).",
         "runs": [{
             "run": "qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-196k-3080",
             "label": "196K window, DFlash2 drafter",
