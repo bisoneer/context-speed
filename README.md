@@ -2,7 +2,7 @@
 
 How fast a local model decodes as the prompt gets longer, and how long a prompt the server will take.
 
-Every model here ran the `ctxspeed` leg of [bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery). Same seed and request shape at every depth, and only the number of tokens already in context changes. One run (Qwen4 FITQ) used a wrapper with a different filler and prompt, flagged in its row and the caveats. Full method: [METHOD.md](METHOD.md).
+Every model here ran the `ctxspeed` leg of [bisoneer/local-model-battery](https://github.com/bisoneer/local-model-battery). Same seed and request shape at every depth, and only the number of tokens already in context changes. Two groups of runs (Qwen4 FITQ on the 3090, and the four Qwen4 FITQ runs on a 3080) used a wrapper with a different filler and prompt, flagged in their rows and the caveats. Full method: [METHOD.md](METHOD.md).
 
 ## Ranking
 
@@ -30,13 +30,16 @@ Ranked at 131K tokens, the deepest rung all eleven runs share. Nemotron's 131K r
 
 ### 1× RTX 3080 20 GB (modded, 275 W cap)
 
-One run. Ranked at its deepest prompt, 173K tokens, which is the window's top rung.
+Four runs: stock and Spellbreaker Qwen4, each with and without the drafter. All four ran on one box on 2026-12-10, stock on one card and Spellbreaker on the other, at the same time. Ranked at the deepest prompt, 195K tokens, the window's top rung.
 
-| Rank | Model | Config | Decode @ 173K | Quality |
+| Rank | Model | Config | Decode @ 195K | Quality |
 |---|---|---|---|---|
-| **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3080.md)** | FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter | **156.3 (89%)** | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3080.md) |
+| **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3080.md)** | FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter | **150.2 (80%)** | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3080.md) |
+| 2 | [Qwen4-35B-A3B Spellbreaker](pages/qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md) | FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter | 147.8 (80%) | Speed only, no battery. Uncensored merge, 0 of 45 probe prompts refused. [Results](pages/qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md) |
+| 3 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3080.md) | FITQ 3.20 bpw, TensorFold, 196K window, no drafter | 118.2 (87%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3080.md) |
+| 4 | [Qwen4-35B-A3B Spellbreaker](pages/qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md) | FITQ 3.20 bpw, TensorFold, 196K window, no drafter | 115.6 (88%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md) |
 
-Read the 173K point only. The 66K and 131K medians on this run sit above its own 512-token rate, so they are unreliable (flagged † on the page).
+Translation: Spellbreaker decodes 1.3% to 4.5% slower than stock at every depth but 131K with the drafter on, and 2.2% to 2.5% slower with it off. That is inside the noise of two trials, with a small lean to stock. The drafter is worth +22% to +39%.
 
 ### 2× RTX 3080 20 GB (modded, 275 W cap)
 
@@ -151,13 +154,37 @@ Each table is one run, prompts of 60K tokens and longer. Prompt tokens are what 
 
 #### 1× RTX 3080 20 GB (modded, 275 W cap)
 
-**Qwen4-35B-A3B, FITQ 3.20 bpw, 196K window** ([page](pages/qwen4-35b-a3b-fitq-rtx-3080.md))
+**Qwen4-35B-A3B, FITQ 3.20 bpw, 196K window, DFlash2 drafter** ([page](pages/qwen4-35b-a3b-fitq-rtx-3080.md))
 
 | Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
 |---|---|---|---|
-| 173,214 | 156.3 | 2,478 | 70.3 s |
-| 128,258 | 234.4 † | 2,586 | 53.0 s |
-| 66,652 | 261.1 † | 2,736 | 24.7 s |
+| 195,071 | 150.2 | 2,470 | 78.9 s |
+| 135,377 | 146.8 | 2,578 | 52.1 s |
+| 69,393 | 156.2 | 2,774 | 25.2 s |
+
+**Qwen4-35B-A3B, FITQ 3.20 bpw, 196K window, no drafter** ([page](pages/qwen4-35b-a3b-fitq-rtx-3080.md))
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 195,071 | 118.2 | 2,480 | 78.6 s |
+| 135,377 | 120.4 | 2,590 | 51.8 s |
+| 69,393 | 123.7 | 5,362 | 13.0 s |
+
+**Qwen4-35B-A3B Spellbreaker, FITQ 3.20 bpw, 196K window, DFlash2 drafter** ([page](pages/qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md))
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 195,071 | 147.8 | 2,439 | 80.0 s |
+| 135,377 | 152.7 | 2,543 | 52.8 s |
+| 69,393 | 149.2 | 2,742 | 25.5 s |
+
+**Qwen4-35B-A3B Spellbreaker, FITQ 3.20 bpw, 196K window, no drafter** ([page](pages/qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md))
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 195,071 | 115.6 | 2,452 | 79.5 s |
+| 135,377 | 117.5 | 2,557 | 52.5 s |
+| 69,393 | 120.8 | 5,294 | 13.2 s |
 
 #### 2× RTX 3080 20 GB (modded, 275 W cap)
 
@@ -188,13 +215,13 @@ Prefill and time to first token are the slowest valid trial at each depth. Batte
 
 ## What this does and does not tell you
 
-- **Hardware differs.** Eleven runs are one RTX 3090 at a 300 W limit. Flash-Next and the two Qwen4 llama.cpp runs are two modded RTX 3080 20 GB cards at 275 W, each on its own engine and split. The tables are split by GPU for that reason. Do not read a 3080 row against a 3090 row as a statement about the model. It is a statement about that setup.
-- **Speculation flatters the drafter rows.** The three Inkling runs, both Qwen4 FITQ runs and Flash-Next have a drafter on. The MTP pairs show what a built-in drafter adds on the same card: +4% to +30% decode on the 3090 with a q8_0 cache (largest at short prompts), +13% to +66% with a q4_0 cache (largest at depth) and +8% to +27% on the 3080 pair (largest at depth). Three Qwen4 llama.cpp runs have none (UD-Q4_K_XL, and UD-IQ3_XXS on q8_0 and q4_0 caches). Mirai S and the three Qwen4 MTP runs use MTP drafting. The prose task makes the drafter's job hard, but it still gets something. Treat the gap to Qwen4 as partly the drafter.
+- **Hardware differs.** Eleven runs are one RTX 3090 at a 300 W limit. Four Qwen4 FITQ runs are one modded RTX 3080 20 GB card at 275 W. Flash-Next and the two Qwen4 llama.cpp runs are two modded RTX 3080 20 GB cards at 275 W, each on its own engine and split. The tables are split by GPU for that reason. Do not read a 3080 row against a 3090 row as a statement about the model. It is a statement about that setup.
+- **Speculation flatters the drafter rows.** The three Inkling runs, the Qwen4 FITQ runs with a drafter and Flash-Next have a drafter on. The single-3080 Qwen4 FITQ runs show it directly: +22% to +39% decode on Qwen4 FITQ, same card and prompt. The MTP pairs show what a built-in drafter adds on the same card: +4% to +30% decode on the 3090 with a q8_0 cache (largest at short prompts), +13% to +66% with a q4_0 cache (largest at depth) and +8% to +27% on the 3080 pair (largest at depth). Three Qwen4 llama.cpp runs have none (UD-Q4_K_XL, and UD-IQ3_XXS on q8_0 and q4_0 caches). Mirai S and the three Qwen4 MTP runs use MTP drafting. The prose task makes the drafter's job hard, but it still gets something. Treat the gap to Qwen4 as partly the drafter.
 - **The deepest prompt is a window, not a limit.** Every run stopped at the window the server was launched with. No run failed on hardware. The hardware ceiling is past every number in the table and unmeasured.
 - **One run per config.** Two trials per depth (Qwen4 FITQ on the 3090 used four). The prose spread between trials is under 6% on the Inkling runs. Two is still a small sample.
 - **Quality is from a different test.** The quality summary is a few words, and the link goes to the full battery results for that model in [bisoneer/local-benchmarks](https://github.com/bisoneer/local-benchmarks). `ctxspeed` itself scores nothing but speed. Scores across rows used different thinking settings, context sizes and hardware, and some carry footnotes (regraded MATH-500, capped GPQA items). Read the linked pages before ranking on quality.
-- **Qwen4 FITQ used a different filler and prompt.** The stock leg gave invalid trials on this model: it refused the writing-suite and IFBench text in the filler, and copied the wrong fragment on the copy task. The run wraps the leg ([scripts/ctxspeed_robust.py](scripts/ctxspeed_robust.py)), drops those two files from the filler, marks the copy target with PASSAGE lines and asks a different essay question. It also used four trials per depth, not two. Depth, seed, decode window and timing are unchanged. All 56 trials were valid. Do not stack its numbers on the other rows as if the prompts were identical.
-- **One 3080 run is weak.** Qwen4 FITQ on 1× RTX 3080 used the stock leg, and only 15 of 24 trials were valid. Its 173K point had both trials valid. Its 66K and 131K medians are flagged. Two other single-3080 runs are left out: Inkling FITQ at 128K (no valid prose past 65K) and Qwen4 FITQ at 131K (10 of 22 valid, no prose point past 107K). A rerun on the wrapped leg would replace all three.
+- **Qwen4 FITQ used a different filler and prompt.** This covers the 3090 run and the four 3080 runs. The stock leg gave invalid trials on this model: it refused the writing-suite and IFBench text in the filler, and copied the wrong fragment on the copy task. The run wraps the leg ([scripts/ctxspeed_robust.py](scripts/ctxspeed_robust.py)), drops those two files from the filler, marks the copy target with PASSAGE lines and asks a different essay question. The 3090 run used four trials per depth, not two, and all 56 of its trials were valid. The 3080 runs used two. Depth, seed, decode window and timing are unchanged. Do not stack its numbers on the other rows as if the prompts were identical.
+- **The single-3080 Qwen4 rows are paired runs, and thin.** Stock and Spellbreaker ran at the same time on the two cards of one box, on the wrapped leg, two trials per depth. They replace an earlier stock-leg run of stock Qwen4 (15 of 24 trials valid) that this page used to carry. Each run has 22 of 24 trials valid, and the 512-token point is a single trial on every run. Gaps under about 5% between stock and Spellbreaker are inside the noise of two trials. One Inkling FITQ run at 128K (no valid prose past 65K) is still left out, and a rerun on the wrapped leg would replace it.
 - **Maya 240K and 1M are one model.** They are listed apart because the window changes the speed, not because they are two models.
 
 ## Files

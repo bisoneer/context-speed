@@ -142,11 +142,39 @@ PAGES = [
                    f"[Qwen4-35B-A3B UD-Q4_K_XL]({LB}models/qwen4-35b-a3b-ud-q4kxl.md).",
         "runs": [{
             "run": "qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080",
-            "label": "196K window",
-            "setup": "TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) on one card of badger-003 (GPU 1, 275 W cap), FITQ 3.20 bpw, 196,608 context, DFlash2 drafter, int8 KV, thinking off, temperature 0, one stream. Stock `ctxspeed` leg, two trials per depth.",
-            "notes": "Only 15 of 24 trials were valid. The deepest prose point (173,214 tokens, both trials valid) is the one to read. The two mid-depth prose medians marked † read above this run's own 512-token rate (149% and 134%), which a drafter-friendly output can cause, so treat them as unreliable. The copy task has valid trials at only four depths. The server took every rung its window allows, so 189,643 is the window, not the limit. A 131K-window run on the same card is left out: 10 of 22 valid and no prose point past 107K.",
+            "label": "196K window, DFlash2 drafter",
+            "setup": 'TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) on one card of badger-003 (GPU 0, 275 W cap), FITQ 3.20 bpw, 196,608 context, DFlash2 drafter, int8 KV, thinking off, temperature 0, one stream. The wrapped `ctxspeed` leg ([scripts/ctxspeed_robust.py](../scripts/ctxspeed_robust.py), seed 42, cap 1,024), two trials per depth, battery commit `3f704af`. Run 2026-12-10 with the Spellbreaker build on the other card at the same time.',
+            "notes": '22 of 24 trials were valid. The two invalid ones are the same on every run here: the 512-token prose trial landed 13.3% over its target length and the 512-token copy trial 10.5% over, so the 512 point is a single trial. Prefill and time to first token are the slowest valid trial at each depth. Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off. Cause not confirmed. The server took every rung its window allows, so 195,071 tokens is the window, not the limit.',
             "raw": "qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080.json",
-            "suspect": [66652, 128258],
+        }, {
+            "run": "qwen4-35b-a3b-fitq-3.20-nodraft-196k-3080",
+            "label": "196K window, no drafter",
+            "setup": 'Same server, card and settings as the DFlash2 run on this page with the drafter off (`--no-drafts`). Run 2026-12-10 with the Spellbreaker build on the other card at the same time.',
+            "notes": '22 of 24 trials were valid. The two invalid ones are the same on every run here: the 512-token prose trial landed 13.3% over its target length and the 512-token copy trial 10.5% over, so the 512 point is a single trial. Prefill and time to first token are the slowest valid trial at each depth. Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off. Cause not confirmed. The server took every rung its window allows, so 195,071 tokens is the window, not the limit. The drafter adds +22% to +39% decode on prose, most at 512 tokens and least at 131K: 165.5 against 128.4 tok/s at 8K, 150.2 against 118.2 at 195K (+27%).',
+            "raw": "qwen4-35b-a3b-fitq-3.20-nodraft-196k-3080.json",
+        }],
+    },
+    {
+        "slug": "qwen4-35b-a3b-spellbreaker-fitq-rtx-3080",
+        "title": "Qwen4-35B-A3B Spellbreaker, FITQ 3.20 bpw on 1× RTX 3080 20 GB",
+        "gpu": GPU_3080_1,
+        "quality": "Speed only, no battery run. An uncensored merge of Qwen4-35B-A3B "
+                   "([benthecarman/Qwen4-35B-A3B-uncensored](https://huggingface.co/benthecarman/Qwen4-35B-A3B-uncensored)) converted to FITQ 3.20 bpw "
+                   "with a heuristic width map and no sensitivity pass, so its bit allocation differs from the stock FITQ build. "
+                   "A 45-prompt refusal probe (15 harmful, 15 edgy, 15 benign, first 200 characters of each reply) found 0 refusals. "
+                   "That is not a quality score. The FITQ conversion tested here is not published, so these rows cannot be reproduced from a download. Stock for comparison: [Qwen4-35B-A3B FITQ on 1× RTX 3080](qwen4-35b-a3b-fitq-rtx-3080.md).",
+        "runs": [{
+            "run": "qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-196k-3080",
+            "label": "196K window, DFlash2 drafter",
+            "setup": 'TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) on one card of badger-003 (GPU 1, 275 W cap), FITQ 3.20 bpw, 196,608 context, DFlash2 drafter, int8 KV, thinking off, temperature 0, one stream. The wrapped `ctxspeed` leg ([scripts/ctxspeed_robust.py](../scripts/ctxspeed_robust.py), seed 42, cap 1,024), two trials per depth, battery commit `3f704af`. Run 2026-12-10 with the stock build on the other card at the same time.',
+            "notes": "22 of 24 trials were valid. The two invalid ones are the same on every run here: the 512-token prose trial landed 13.3% over its target length and the 512-token copy trial 10.5% over, so the 512 point is a single trial. Prefill and time to first token are the slowest valid trial at each depth. Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off. Cause not confirmed. The server took every rung its window allows, so 195,071 tokens is the window, not the limit. Against the stock build on the other card, Spellbreaker's prose decode is 1.3% to 4.5% lower at every depth except 131K, where it is 4.0% higher (147.8 against 150.2 tok/s at 195K). Two trials per depth, so read that as a tie with a small lean to stock. The DFlash2 drafter was trained on stock Qwen4.",
+            "raw": "qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-196k-3080.json",
+        }, {
+            "run": "qwen4-35b-a3b-spellbreaker-fitq-3.20-nodraft-196k-3080",
+            "label": "196K window, no drafter",
+            "setup": 'Same server, card and settings as the DFlash2 run on this page with the drafter off (`--no-drafts`). Run 2026-12-10 with the stock build on the other card at the same time.',
+            "notes": '22 of 24 trials were valid. The two invalid ones are the same on every run here: the 512-token prose trial landed 13.3% over its target length and the 512-token copy trial 10.5% over, so the 512 point is a single trial. Prefill and time to first token are the slowest valid trial at each depth. Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off. Cause not confirmed. The server took every rung its window allows, so 195,071 tokens is the window, not the limit. Against stock without a drafter, Spellbreaker is 2.2% to 2.5% lower at every depth (115.6 against 118.2 tok/s at 195K), so most of the gap is in the weights, not the drafter. The drafter adds +23% to +40% (159.3 against 125.2 tok/s at 8K, 147.8 against 115.6 at 195K, +28%).',
+            "raw": "qwen4-35b-a3b-spellbreaker-fitq-3.20-nodraft-196k-3080.json",
         }],
     },
     {
