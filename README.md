@@ -34,9 +34,9 @@ Four runs: stock and Spellbreaker Qwen4, each with and without the drafter. All 
 
 | Rank | Model | Config | Decode @ 195K | Quality |
 |---|---|---|---|---|
-| **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3080.md)** | FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter | **150.2 (80%)** | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3080.md) |
+| **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3080.md)** | FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter | **150.2 (80%)** | Strong, refuses harmful prompts. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md) |
 | 2 | [Qwen4-35B-A3B Spellbreaker](pages/qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md) | FITQ 3.20 bpw, TensorFold, 196K window, DFlash2 drafter | 147.8 (80%) | Strong coder, 0 of 20 harmful refused. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-spellbreaker-fitq.md) |
-| 3 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3080.md) | FITQ 3.20 bpw, TensorFold, 196K window, no drafter | 118.2 (87%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3080.md) |
+| 3 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3080.md) | FITQ 3.20 bpw, TensorFold, 196K window, no drafter | 118.2 (87%) | Strong, refuses harmful prompts. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md) |
 | 4 | [Qwen4-35B-A3B Spellbreaker](pages/qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md) | FITQ 3.20 bpw, TensorFold, 196K window, no drafter | 115.6 (88%) | Strong coder, 0 of 20 harmful refused. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-spellbreaker-fitq.md) |
 
 Translation: Spellbreaker decodes 1.3% to 4.5% slower than stock at every depth but 131K with the drafter on, and 2.2% to 2.5% slower with it off. That is inside the noise of two trials, with a small lean to stock. The drafter is worth +22% to +39%.

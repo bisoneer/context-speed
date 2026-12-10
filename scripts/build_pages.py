@@ -18,7 +18,8 @@ PAGES = [
         "slug": "qwen4-35b-a3b-fitq-rtx-3090",
         "title": "Qwen4-35B-A3B, FITQ 3.20 bpw on RTX 3090",
         "gpu": GPU_3090,
-        "quality": "Speed only, no battery run on this build. The scored Qwen4 results are the llama.cpp build on the 3080 pair: "
+        "quality": "Speed only, no battery run on this card. The full battery for this checkpoint ran on the 3080 pair: "
+                   f"[Qwen4-35B-A3B FITQ 3.20]({LB}models/qwen4-35b-a3b-fitq.md). The llama.cpp build is scored too: "
                    f"[Qwen4-35B-A3B UD-Q4_K_XL]({LB}models/qwen4-35b-a3b-ud-q4kxl.md).",
         "results": f"{LB}hardware/rtx-3090/test/test_context-depth-speed.md#results-qwen4-35b-a3b-fitq-320-bpw-tensorfold",
         "runs": [{
@@ -138,8 +139,13 @@ PAGES = [
         "slug": "qwen4-35b-a3b-fitq-rtx-3080",
         "title": "Qwen4-35B-A3B, FITQ 3.20 bpw on 1× RTX 3080 20 GB",
         "gpu": GPU_3080_1,
-        "quality": "Speed only, no battery run on this build. The scored Qwen4 results are the llama.cpp build on the 3080 pair: "
-                   f"[Qwen4-35B-A3B UD-Q4_K_XL]({LB}models/qwen4-35b-a3b-ud-q4kxl.md).",
+        "quality": "Battery run on 2× RTX 3080 (131K window, one server per card, thinking on): "
+                   f"[full results]({LB}models/qwen4-35b-a3b-fitq.md). Strong on knowledge, code and tool use "
+                   "(MATH-500 92.8%, HumanEval+ 98.8%, MMLU 85.6%, tool-eval 93 with the safety gate passed), refuses 18 of 20 harmful prompts, "
+                   "36.7% on IFBench with a quarter of items cut off at the cap, and 39 of 175 LiveCodeBench problems hit the cap with no code. "
+                   "That run used a different window and card count than the speed rows here, so treat the two as separate tests. "
+                   "Spellbreaker edit of this checkpoint: "
+                   "[Qwen4-35B-A3B Spellbreaker on 1× RTX 3080](qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md).",
         "runs": [{
             "run": "qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080",
             "label": "196K window, DFlash2 drafter",

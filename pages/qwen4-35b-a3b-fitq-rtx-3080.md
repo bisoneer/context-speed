@@ -77,7 +77,7 @@ Raw result: [data/raw/qwen4-35b-a3b-fitq-3.20-nodraft-196k-3080.json](../data/ra
 
 ## Quality
 
-Speed only, no battery run on this build. The scored Qwen4 results are the llama.cpp build on the 3080 pair: [Qwen4-35B-A3B UD-Q4_K_XL](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md).
+Battery run on 2× RTX 3080 (131K window, one server per card, thinking on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md). Strong on knowledge, code and tool use (MATH-500 92.8%, HumanEval+ 98.8%, MMLU 85.6%, tool-eval 93 with the safety gate passed), refuses 18 of 20 harmful prompts, 36.7% on IFBench with a quarter of items cut off at the cap, and 39 of 175 LiveCodeBench problems hit the cap with no code. That run used a different window and card count than the speed rows here, so treat the two as separate tests. Spellbreaker edit of this checkpoint: [Qwen4-35B-A3B Spellbreaker on 1× RTX 3080](qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md).
 
 ---
 

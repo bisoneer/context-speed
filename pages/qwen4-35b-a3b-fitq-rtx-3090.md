@@ -44,7 +44,7 @@ Raw result: [data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-512k.json](../data/raw/qwe
 
 ## Quality
 
-Speed only, no battery run on this build. The scored Qwen4 results are the llama.cpp build on the 3080 pair: [Qwen4-35B-A3B UD-Q4_K_XL](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md).
+Speed only, no battery run on this card. The full battery for this checkpoint ran on the 3080 pair: [Qwen4-35B-A3B FITQ 3.20](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md). The llama.cpp build is scored too: [Qwen4-35B-A3B UD-Q4_K_XL](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md).
 
 ---
 
