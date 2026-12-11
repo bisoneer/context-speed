@@ -87,7 +87,7 @@ The `copy` task often fails the 128-token rule because the model stops early. Th
 
 The climb goes shallow to deep and stops at the first rung that fails.
 
-1. **Window gate.** Before it starts, the runner asks the server for its window (`/props`) and skips rungs the window can only refuse. It adds a top rung at the window's usable edge: 97% of (window − decode cap − wrapper). That saves hours of prefill that is certain to fail.
+1. **Window gate.** Before it starts, the runner asks the server for its window (`/props`) and skips rungs the window can only refuse. It adds a top rung at the window's usable edge: 97% of (window − decode cap − wrapper).
 2. **Failure kinds.** `rejected` (HTTP 4xx), `truncated` (the server clipped the prompt more than 10% short), `timeout` (no first token in time, a practical hardware stop) or `server_failure` (crash or out of memory).
 3. **Bisect.** On a `rejected` or `truncated` failure the runner bisects between the last good rung and the failed one until the gap is under 4,096 tokens. A timeout or crash ends the search at once.
 4. **Ceiling block.** The result records the deepest depth that worked, the first that failed and why.
@@ -120,25 +120,27 @@ Output: `<output-dir>/ctxspeed.result.json` with `per_trial` (every request), `p
 | Inkling 2 Mini Maya 240K | Project Maya v1.1.75 (`maya-ik2`) | UD-Q4_K_XL | 245,760 | on | not recorded | same |
 | Inkling 2 Mini Maya 1M | Project Maya v1.1.75 (`maya-ik2`) | UD-Q4_K_XL | 1,048,576 | on | not recorded | same |
 | Qwen4-35B-A3B | llama.cpp (`qwen4exp` architecture, commit `59b7165`) | UD-Q4_K_XL | 131,072 | none | q8_0, flash attention, 4 slots unified | 2× modded RTX 3080 20 GB, 275 W cap, layer split `-ts 1,1`, 2× Xeon Gold 6138, 262 GiB, Ubuntu 26.04 |
-| Qwen3.8-Flash-Next | Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile | IQ3_XXS (GSQ-RCO), 75.8 GB pack | 131,072 | DFlash2 (`--spec 6`, `--draft-conf 0.35`) | int8, 32,768 resident | 2× modded RTX 3080 20 GB, 275 W cap, layer split auto, same box as the Qwen4 row. Runner at `local-model-battery` commit `3f704af`, run 2026-12-07 |
-| Qwen4-35B-A3B FITQ | TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) | FITQ 3.20 bpw, 13.9 GiB on GPU plus a 20.5 GB host-RAM embedding table | 524,288 | DFlash2 | int8, 0.25 GiB prompt cache, one stream | 1× RTX 3090 24 GB, 300 W cap, 64 GB RAM. Wrapper filler and prompts (below). 4 trials per depth. Run 2026-12-07 |
-| Qwen4-35B-A3B FITQ, stock and Spellbreaker | TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) | FITQ 3.20 bpw (Spellbreaker: heuristic width map, no sensitivity pass) | 196,608 | DFlash2, and a no-drafter pair (`--no-drafts`) | int8, one stream | 1× modded RTX 3080 20 GB per model, 275 W cap, both models at the same time on the two cards of one box, same wrapper filler and prompts as below. 2 trials per depth. Runner at `local-model-battery` commit `3f704af`. Run 2026-12-10 |
+| Qwen3.8-Flash-Next | Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile | IQ3_XXS (GSQ-RCO), 75.8 GB pack | 131,072 | DFlash2 (`--spec 6`, `--draft-conf 0.35`) | int8, 32,768 resident | 2× modded RTX 3080 20 GB, 275 W cap, layer split auto, same box as the Qwen4 row. Runner at `local-model-battery` commit `3f704af` |
+| Qwen4-35B-A3B FITQ | TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) | FITQ 3.20 bpw, 13.9 GiB on GPU plus a 20.5 GB host-RAM embedding table | 524,288 | DFlash2 | int8, 0.25 GiB prompt cache, one stream | 1× RTX 3090 24 GB, 300 W cap, 64 GB RAM. Wrapper filler and prompts (below). 4 trials per depth. |
+| Qwen4-35B-A3B FITQ, stock and Spellbreaker | TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) | FITQ 3.20 bpw (Spellbreaker: heuristic width map, no sensitivity pass) | 196,608 | DFlash2, and a no-drafter pair (`--no-drafts`) | int8, one stream | 1× modded RTX 3080 20 GB per model, 275 W cap, both models at the same time on the two cards of one box, same wrapper filler and prompts as below. 2 trials per depth. Runner at `local-model-battery` commit `3f704af`. |
 
-## The wrapped run (Qwen4 FITQ)
+Setups for the runs not listed here are on their pages in [pages/](pages/).
 
-The stock leg gave this model invalid trials, found by reading its outputs: it refused the whole request over the writing-suite and IFBench text in the filler, and on the copy task it copied the wrong fragment, answered an embedded question or declined. [`scripts/ctxspeed_robust.py`](scripts/ctxspeed_robust.py) imports the battery's runner and changes only:
+## The wrapped run (Qwen4 FITQ and Spellbreaker)
+
+The stock leg gave this model invalid trials: it refused the whole request over the writing-suite and IFBench text in the filler, and on the copy task it copied the wrong fragment, answered an embedded question or declined. [`scripts/ctxspeed_robust.py`](scripts/ctxspeed_robust.py) imports the battery's runner and changes only:
 
 - **Filler.** Drops `writing_suite_v1.json` and `ifbench_prompts.json`. MMLU, GPQA, MATH-500 and HumanEval+ remain.
 - **Copy target.** The last 400 words of the filler, wrapped in `=====PASSAGE START=====` and `=====PASSAGE END=====`, and named in the task.
 - **Prompts.** Task before and after the filler, with a reminder. Prose asks for an essay of at least 1,200 words on how the printing press changed the spread of knowledge in Europe.
-- **Trials.** Four per depth.
+- **Trials.** Four per depth on the 3090 runs, two on the 3080 runs.
 
 Sizing, timing, validity and the climb are the battery's. Run it with `LOCAL_MODEL_BATTERY=<path to local-model-battery> python3 scripts/ctxspeed_robust.py --model <name> --endpoint ... --ctx 524288 --thinking off`.
 
 ## Known limits of the method
 
 - Two trials per cell. A depth with one valid trial is a single reading, not a median.
-- The 10% depth tolerance drops some shallow trials (one 512-token prose trial landed 14.6% over on both Maya runs). A second resize would recover most.
+- The 10% depth tolerance drops some shallow trials (one 512-token prose trial landed 14.6% over on both Maya runs).
 - Decode is measured over 1,024 tokens. Short windows overstate speed on engines that slow as the output grows.
 - Single stream. This says nothing about throughput under load.
 - A prefix cache can answer part of a long prompt. One FITQ 32K trial hit it (1.0 s to first token instead of 4.5 s), so the table uses the slowest valid trial at each depth for prefill and time to first token, and both trials for decode.
