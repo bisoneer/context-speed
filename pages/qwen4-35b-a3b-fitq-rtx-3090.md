@@ -44,7 +44,7 @@ Raw result: [data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-512k.json](../data/raw/qwe
 
 ## Quality
 
-Battery run on this card (131K window, one server, thinking on, DFlash2 drafter on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md#on-rtx-3090-24-gb). Strong on knowledge and code, tool-eval safety gate failed. The battery ran at 131K and this speed run at 524K, so they are separate tests. The 3080 pair battery is on the [same model page](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md).
+Battery run on this card (131K window, one server, thinking on, DFlash2 drafter on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md#results-on-rtx-3090-24-gb). Strong on knowledge and code, tool-eval safety gate failed. The battery ran at 131K and this speed run at 524K, so they are separate tests. The 3080 pair battery is on the [same model page](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md).
 
 ---
 
