@@ -18,9 +18,10 @@ PAGES = [
         "slug": "qwen4-35b-a3b-fitq-rtx-3090",
         "title": "Qwen4-35B-A3B, FITQ 3.20 bpw on RTX 3090",
         "gpu": GPU_3090,
-        "quality": "Speed only, no battery run on this card. The full battery for this checkpoint ran on the 3080 pair: "
-                   f"[Qwen4-35B-A3B FITQ 3.20]({LB}models/qwen4-35b-a3b-fitq.md). The llama.cpp build is scored too: "
-                   f"[Qwen4-35B-A3B UD-Q4_K_XL]({LB}models/qwen4-35b-a3b-ud-q4kxl.md).",
+        "quality": "Battery run on this card (131K window, one server, thinking on, DFlash2 drafter on): "
+                   f"[full results]({LB}models/qwen4-35b-a3b-fitq.md#on-rtx-3090-24-gb). Strong on knowledge and code, "
+                   "tool-eval safety gate failed. The battery ran at 131K and this speed run at 524K, so they are separate tests. "
+                   f"The 3080 pair battery is on the [same model page]({LB}models/qwen4-35b-a3b-fitq.md).",
         "results": f"{LB}hardware/rtx-3090/test/test_context-depth-speed.md#results-qwen4-35b-a3b-fitq-320-bpw-tensorfold",
         "runs": [{
             "run": "qwen4-35b-a3b-fitq-3.20-dflash2-512k",

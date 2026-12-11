@@ -44,7 +44,7 @@ Raw result: [data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-512k.json](../data/raw/qwe
 
 ## Quality
 
-Speed only, no battery run on this card. The full battery for this checkpoint ran on the 3080 pair: [Qwen4-35B-A3B FITQ 3.20](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md). The llama.cpp build is scored too: [Qwen4-35B-A3B UD-Q4_K_XL](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md).
+Battery run on this card (131K window, one server, thinking on, DFlash2 drafter on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md#on-rtx-3090-24-gb). Strong on knowledge and code, tool-eval safety gate failed. The battery ran at 131K and this speed run at 524K, so they are separate tests. The 3080 pair battery is on the [same model page](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md).
 
 ---
 

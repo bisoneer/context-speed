@@ -16,7 +16,7 @@ Ranked at 131K tokens, the deepest rung all eleven runs share. Nemotron's 131K r
 
 | Rank | Model | Config | Decode @ 131K | Deepest prompt | Decode @ deepest | Quality |
 |---|---|---|---|---|---|---|
-| **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3090.md)** | FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler | **163.1** | 516,986 | 147.2 (79%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-fitq-rtx-3090.md) |
+| **1** | **[Qwen4-35B-A3B](pages/qwen4-35b-a3b-fitq-rtx-3090.md)** | FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler | **163.1** | 516,986 | 147.2 (79%) | Strong, tool-gate fail. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md#on-rtx-3090-24-gb) |
 | 2 | [Inkling 2 Mini](pages/inkling-2-mini-fitq-rtx-3090.md) | FITQ 2.89 bpw, TensorFold, 512K window, DFlash2 drafter | 153.6 | 505,258 | 94.8 (54%) | Good coder, loops often. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md) |
 | 3 | [LFM2.5-24B-A2B](pages/lfm2.5-24b-a2b-rtx-3090.md) | Q4_K_M, llama.cpp, 131K window, no drafter | 123.2 | 117,249 | 123.2 (62%) | Fast, best IFEval, weak knowledge. [Results](https://github.com/bisoneer/local-benchmarks/blob/main/models/lfm2.5-24b-a2b.md) |
 | 4 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) | UD-IQ3_XXS, llama.cpp, 262K window, q8_0 KV, MTP drafting | 100.4 | 230,104 | 87.9 (59%) | Speed only, no battery. [Results](pages/qwen4-35b-a3b-iq3xxs-rtx-3090.md) |
