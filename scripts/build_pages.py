@@ -360,6 +360,25 @@ PAGES = [
             "raw": "qwen4-35b-a3b-131k-mtp.json",
         }],
     },
+    {
+        "slug": "glm-5.3-flash-maya-rtx-3080-pair",
+        "title": "GLM-5.3-Flash, Maya-S v2 IQ2_XXS on 2× RTX 3080 20 GB",
+        "gpu": GPU_3080,
+        "battery": "None. Speed only.",
+        "runs": [{
+            "run": "glm-5.3-flash-maya-s-v2-iq2xxs-262k",
+            "label": "262K window",
+            "setup": "Project Maya v1.1.52 (`maya.py`, CUDA 12.6, sm_86), Maya-S v2 IQ2_XXS (three GGUF shards repacked into a Maya pack), 262,144 context, MTP drafter (`--draft mtp`), `--prefill auto`, `--expert-cache auto`, `--kv-streaming on`, `--vram-reserve-mib 2000`, layer split auto across both cards (275 W cap each). Routed experts are served from host RAM and VRAM; the engine pins free RAM for them. Thinking off, temperature 0, one stream. Runner at `local-model-battery` commit `3f704af` with `--depths 512,8192,32768,65536,131072,235000`, so the top prompt fits the window.",
+            "notes": [
+                "18 of 24 trials were valid: all 12 prose and 6 of 12 copy. Five copy trials landed 8.2% to 9.8% under target length (none valid at 32K or 131K, so the copy table skips those rungs) and the second 512-token copy trial landed 26.2% over.",
+                "The top rung is 235,000 tokens against a 262,144 window. It counted 216,573 tokens, so it is a floor, not the limit.",
+                "Prefill rises from 137 tok/s at 512 tokens to 959 at 216,573, and time to first token grows with depth. Trials at 32K and deeper agree within 4.2% on prefill, so no rung shows a prefix-cache hit.",
+                SLOWEST,
+                NO_REUSE,
+            ],
+            "raw": "glm-5.3-flash-maya-s-v2-iq2xxs-262k.json",
+        }],
+    },
 ]
 
 

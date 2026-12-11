@@ -209,3 +209,13 @@ qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-512k,Qwen4-35B-A3B Spellbreaker,"FI
 qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-512k,Qwen4-35B-A3B Spellbreaker,"FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler",RTX 3090 24 GB,copy,131072,135100,4,4,556.1,0.782,2426,55.4,1.0
 qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-512k,Qwen4-35B-A3B Spellbreaker,"FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler",RTX 3090 24 GB,copy,262144,267950,4,4,527.9,0.743,2258,118.6,1.0
 qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-512k,Qwen4-35B-A3B Spellbreaker,"FITQ 3.20 bpw, TensorFold, 524K window, DFlash2 drafter, modified filler",RTX 3090 24 GB,copy,507418,517070,4,4,461.4,0.649,1999,258.2,1.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),prose,512,522,2,2,33.4,1.0,137,4.0,0.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),prose,8192,7652,2,2,34.4,1.03,530,14.7,0.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),prose,32768,30415,2,2,31.9,0.955,791,38.4,0.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),prose,65536,60571,2,2,31.4,0.94,807,74.9,0.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),prose,131072,120171,2,2,28.8,0.862,909,131.6,0.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),prose,235000,216573,2,2,27.9,0.835,959,226.3,0.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),copy,512,500,1,2,34.8,1.0,130,3.9,1.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),copy,8192,7946,2,2,35.3,1.014,589,12.8,1.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),copy,65536,59789,2,2,36.2,1.04,813,73.3,1.0
+glm-5.3-flash-maya-s-v2-iq2xxs-262k,GLM-5.3-Flash,"Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafter, layer split",2x RTX 3080 20 GB (modded),copy,235000,216067,1,2,35.0,1.006,975,221.7,1.0

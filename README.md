@@ -42,13 +42,14 @@ Four runs: stock and Spellbreaker Qwen4, each with and without the drafter. Stoc
 
 ### 2× RTX 3080 20 GB (modded, 275 W cap)
 
-Ranked at about 115K tokens, the deepest prompt all three runs reached. All stopped at a 131K window.
+Ranked at about 115K tokens, the deepest prompt the first three runs reached. Those three stopped at a 131K window. The GLM run used a 262K window and has no rung at 115K, so it is ranked at its 120,171-token rung, which is a deeper prompt than the others.
 
 | Rank | Model | Config | Decode @ 115K | Deepest prompt | Battery |
 |---|---|---|---|---|---|
 | **1** | **[Qwen3.8-Flash-Next](pages/qwen3.8-flash-next-rtx-3080-pair.md)** | IQ3_XXS (GSQ-RCO), Strata 0.1.57, 131K window, DFlash2 drafter | **93.7 (86%)** | 115,606 | [Battery](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen3.8-flash-next-gsq-rco.md) |
 | 2 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-llamacpp-rtx-3080-pair.md) | UD-Q4_K_XL, llama.cpp, 131K window, MTP drafting, layer split | 70.2 (63%) | 113,896 | [Battery](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
 | 3 | [Qwen4-35B-A3B](pages/qwen4-35b-a3b-llamacpp-rtx-3080-pair.md) | UD-Q4_K_XL, llama.cpp, 131K window, no drafter, layer split | 55.1 (54%) | 113,896 | [Battery](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md) |
+| 4 | [GLM-5.3-Flash](pages/glm-5.3-flash-maya-rtx-3080-pair.md) | Maya-S v2 IQ2_XXS, Project Maya 1.1.52, 262K window, MTP drafting, layer split | 28.8 (86%) | 120,171 | None |
 
 ## Findings
 
@@ -228,6 +229,14 @@ Each table is one run, prompts of 60K tokens and longer. Prompt tokens are what 
 | 113,896 | 70.2 | 2,628 | 43.4 s |
 | 60,342 | 84.6 | 2,740 | 22.0 s |
 
+**GLM-5.3-Flash, Maya-S v2 IQ2_XXS, 262K window** ([page](pages/glm-5.3-flash-maya-rtx-3080-pair.md))
+
+| Prompt tokens | Decode tok/s | Prefill tok/s | Time to first token |
+|---|---|---|---|
+| 216,573 | 27.9 | 959 | 226.3 s |
+| 120,171 | 28.8 | 909 | 131.6 s |
+| 60,571 | 31.4 | 807 | 74.9 s |
+
 <!-- depth-tables:end -->
 
 Prefill and time to first token are the slowest valid trial at each depth. Battery commit `3f704af` seeds every prompt by depth, so no rung reuses a cached prefix.
@@ -235,7 +244,7 @@ Prefill and time to first token are the slowest valid trial at each depth. Batte
 ## Caveats
 
 - **Hardware differs.** Eleven runs are one RTX 3090 at a 300 W limit. Four Qwen4 FITQ runs are one modded RTX 3080 20 GB card at 275 W. Flash-Next and the two Qwen4 llama.cpp runs are two modded RTX 3080 20 GB cards at 275 W, each on its own engine and split. Do not compare a 3080 row to a 3090 row as a statement about the model.
-- **Drafter state differs.** The three Inkling runs, the Qwen4 FITQ runs with a drafter and Flash-Next have a drafter on. On one 3080, Qwen4 FITQ gains +22% to +39% decode from it on the same card and prompt. MTP gains on the same card: +4% to +30% on the 3090 with a q8_0 cache (largest at short prompts), +13% to +66% with a q4_0 cache (largest at depth) and +8% to +27% on the 3080 pair (largest at depth). Three Qwen4 llama.cpp runs have no drafter (UD-Q4_K_XL, and UD-IQ3_XXS on q8_0 and q4_0 caches). Mirai S and the three Qwen4 MTP runs use MTP drafting. The prose task is the hard case for a drafter, and it still gains.
+- **Drafter state differs.** The three Inkling runs, the Qwen4 FITQ runs with a drafter and Flash-Next have a drafter on. The GLM Maya run uses MTP drafting. On one 3080, Qwen4 FITQ gains +22% to +39% decode from it on the same card and prompt. MTP gains on the same card: +4% to +30% on the 3090 with a q8_0 cache (largest at short prompts), +13% to +66% with a q4_0 cache (largest at depth) and +8% to +27% on the 3080 pair (largest at depth). Three Qwen4 llama.cpp runs have no drafter (UD-Q4_K_XL, and UD-IQ3_XXS on q8_0 and q4_0 caches). Mirai S and the three Qwen4 MTP runs use MTP drafting. The prose task is the hard case for a drafter, and it still gains.
 - **The deepest prompt is a window, not a limit.** Every run stopped at the window the server was launched with. No run failed on hardware. The hardware ceiling was not reached.
 - **One run per config.** Two trials per depth, four for the two Qwen4 FITQ runs on the 3090. The prose spread between trials is under 6% on the Inkling runs.
 - **Quality comes from a different test.** Battery links go to the full results in [bisoneer/local-benchmarks](https://github.com/bisoneer/local-benchmarks). `ctxspeed` itself scores nothing but speed. Battery runs used different thinking settings, context sizes and hardware, and some carry footnotes (regraded MATH-500, capped GPQA items).
