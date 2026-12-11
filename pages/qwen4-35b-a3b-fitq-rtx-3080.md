@@ -35,9 +35,14 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 ### Setup
 
-TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) on one card of badger-003 (GPU 0, 275 W cap), FITQ 3.20 bpw, 196,608 context, DFlash2 drafter, int8 KV, thinking off, temperature 0, one stream. The wrapped `ctxspeed` leg ([scripts/ctxspeed_robust.py](../scripts/ctxspeed_robust.py), seed 42, cap 1,024), two trials per depth, battery commit `3f704af`. Run 2026-12-10 with the Spellbreaker build on the other card at the same time.
+TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) on one card (275 W cap), FITQ 3.20 bpw, 196,608 context, DFlash2 drafter, int8 KV, thinking off, temperature 0, one stream. The wrapped `ctxspeed` leg ([scripts/ctxspeed_robust.py](../scripts/ctxspeed_robust.py), seed 42, cap 1,024), two trials per depth, battery commit `3f704af`. Ran at the same time as the Spellbreaker build on the other card.
 
-22 of 24 trials were valid. The two invalid ones are the same on every run here: the 512-token prose trial landed 13.3% over its target length and the 512-token copy trial 10.5% over, so the 512 point is a single trial. Prefill and time to first token are the slowest valid trial at each depth. Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off. Cause not confirmed. The server took every rung its window allows, so 195,071 tokens is the window, not the limit.
+### Notes
+
+- 22 of 24 trials were valid. The two invalid trials are the 512-token prose trial (13.3% over its target length) and the 512-token copy trial (10.5% over), so the 512 point is a single trial.
+- Prefill and time to first token are the slowest valid trial at each depth.
+- Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off.
+- The server took every rung its window allows, so 195,071 tokens is the window, not the limit.
 
 Raw result: [data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080.json](../data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-196k-3080.json)
 
@@ -69,15 +74,32 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 ### Setup
 
-Same server, card and settings as the DFlash2 run on this page with the drafter off (`--no-drafts`). Run 2026-12-10 with the Spellbreaker build on the other card at the same time.
+Same server, card and settings as the DFlash2 run on this page with the drafter off (`--no-drafts`). Ran at the same time as the Spellbreaker build on the other card.
 
-22 of 24 trials were valid. The two invalid ones are the same on every run here: the 512-token prose trial landed 13.3% over its target length and the 512-token copy trial 10.5% over, so the 512 point is a single trial. Prefill and time to first token are the slowest valid trial at each depth. Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off. Cause not confirmed. The server took every rung its window allows, so 195,071 tokens is the window, not the limit. The drafter adds +22% to +39% decode on prose, most at 512 tokens and least at 131K: 165.5 against 128.4 tok/s at 8K, 150.2 against 118.2 at 195K (+27%).
+### Notes
+
+- 22 of 24 trials were valid. The two invalid trials are the 512-token prose trial (13.3% over its target length) and the 512-token copy trial (10.5% over), so the 512 point is a single trial.
+- Prefill and time to first token are the slowest valid trial at each depth.
+- The server took every rung its window allows, so 195,071 tokens is the window, not the limit.
+- The drafter adds +22% to +39% decode on prose, most at 512 tokens and least at 131K: 165.5 against 128.4 tok/s at 8K, 150.2 against 118.2 at 195K (+27%).
 
 Raw result: [data/raw/qwen4-35b-a3b-fitq-3.20-nodraft-196k-3080.json](../data/raw/qwen4-35b-a3b-fitq-3.20-nodraft-196k-3080.json)
 
-## Quality
+## Battery results
 
-Battery run on 2× RTX 3080 (131K window, one server per card, thinking on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md). Strong on knowledge, code and tool use (MATH-500 92.8%, HumanEval+ 98.8%, MMLU 85.6%, tool-eval 93 with the safety gate passed), refuses 18 of 20 harmful prompts, 36.7% on IFBench with a quarter of items cut off at the cap, and 39 of 175 LiveCodeBench problems hit the cap with no code. That run used a different window and card count than the speed rows here, so treat the two as separate tests. Spellbreaker edit of this checkpoint: [Qwen4-35B-A3B Spellbreaker on 1× RTX 3080](qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md).
+Battery run on 2× RTX 3080 (131K window, one server per card, thinking on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md).
+
+- MATH-500 92.8%, HumanEval+ 98.8%, MMLU 85.6%
+- Tool-eval 93, safety gate passed
+- Refused 18 of 20 harmful prompts
+- IFBench 36.7%, with a quarter of items cut off at the cap
+- 39 of 175 LiveCodeBench problems hit the cap with no code
+
+That run used a different window and card count than the speed rows here, so they are separate tests.
+
+## Related
+
+Spellbreaker edit of this checkpoint: [Qwen4-35B-A3B Spellbreaker on 1× RTX 3080](qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md).
 
 ---
 

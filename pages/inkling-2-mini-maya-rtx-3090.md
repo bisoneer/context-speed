@@ -41,7 +41,11 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 Project Maya v1.1.75 (`maya-ik2`), UD-Q4_K_XL, 1,048,576 context, drafter on. KV type not recorded.
 
-Decode falls from 89.5 tok/s to 6.5 at the top. Cause not confirmed. GPU memory use was about the same as on the 240K window, so part of the cache likely spills to system RAM. Two trials per depth.
+### Notes
+
+- Decode falls from 89.5 tok/s to 6.5 at the top.
+- GPU memory use was about the same as on the 240K window.
+- Two trials per depth.
 
 Raw result: [data/raw/inkling-2-mini-maya-1m.json](../data/raw/inkling-2-mini-maya-1m.json)
 
@@ -75,13 +79,16 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 Project Maya v1.1.75 (`maya-ik2`), UD-Q4_K_XL, 245,760 context, drafter on. KV type not recorded.
 
-Two trials per depth. Same model and card as the 1M run, so the gap between the two is the cost of the larger window.
+### Notes
+
+- Two trials per depth.
+- Same model and card as the 1M run. The window is the setting that differs.
 
 Raw result: [data/raw/inkling-2-mini-maya-240k.json](../data/raw/inkling-2-mini-maya-240k.json)
 
-## Quality
+## Battery results
 
-Good coder, tool-gate fail. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-maya.md).
+Tool-eval safety gate failed. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-maya.md).
 
 ---
 

@@ -36,13 +36,17 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 llama.cpp build 11670 (`b76b13379`), NVIDIA's 24 GB IQ2_XXS GGUF (22 GB), 262,144 context, flash attention on, no drafter, prompt cache off, one slot, thinking off, temperature 0. Stock `ctxspeed` leg (seed 42, cap 1,024), two trials per depth.
 
-The server took every rung its window allows, so 233K is the window, not the limit. Prefill is cold at every rung. llama.cpp's token count missed the target depth on 8 of 12 copy trials, so those trials are dropped and the copy rows are thin. Use the prose table.
+### Notes
+
+- The server took every rung its window allows, so 233K tokens is the window, not the limit.
+- Prefill is cold at every rung.
+- llama.cpp's token count missed the target depth on 8 of 12 copy trials, so those trials are dropped and the copy rows are thin. Use the prose table.
 
 Raw result: [data/raw/nemotron-3.5-bolt-74b-a9b-262k.json](../data/raw/nemotron-3.5-bolt-74b-a9b-262k.json)
 
-## Quality
+## Battery results
 
-Strong reasoning, tool-gate fail. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/nemotron-3.5-bolt-74b-a9b.md).
+Tool-eval safety gate failed. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/nemotron-3.5-bolt-74b-a9b.md).
 
 ---
 

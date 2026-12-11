@@ -38,13 +38,17 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`), FITQ 3.20 bpw, 524,288 context, DFlash2 drafter, int8 KV, 0.25 GiB prompt cache, one stream. 13.9 GiB of weights on the GPU and a 20.5 GB embedding table in host RAM.
 
-This run used a different filler and prompt from the stock leg, because the stock leg gave invalid trials on this model (see the README caveats and [METHOD.md](../METHOD.md)). Four trials per depth. All 56 trials were valid. The server took every rung its window allows, so 507K is the window, not the limit.
+### Notes
+
+- Different filler and prompt from the stock leg, which gave invalid trials on this model (see the [README caveats](../README.md#caveats) and [METHOD.md](../METHOD.md)).
+- Four trials per depth, all 56 valid.
+- The server took every rung its window allows, so 507K tokens is the window, not the limit.
 
 Raw result: [data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-512k.json](../data/raw/qwen4-35b-a3b-fitq-3.20-dflash2-512k.json)
 
-## Quality
+## Battery results
 
-Battery run on this card (131K window, one server, thinking on, DFlash2 drafter on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md#results-on-rtx-3090-24-gb). Strong on knowledge and code, tool-eval safety gate failed. The battery ran at 131K and this speed run at 524K, so they are separate tests. The 3080 pair battery is on the [same model page](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md).
+Battery run on this card (131K window, one server, thinking on, DFlash2 drafter on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md#results-on-rtx-3090-24-gb). Tool-eval safety gate failed. The battery ran at 131K and this speed run at 524K, so they are separate tests. The 3080 pair battery is on the [same model page](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-fitq.md).
 
 ---
 

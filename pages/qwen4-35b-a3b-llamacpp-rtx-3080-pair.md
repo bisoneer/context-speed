@@ -32,7 +32,12 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 llama.cpp (`qwen4exp` architecture, commit `59b7165`), UD-Q4_K_XL, 131,072 context, no drafter, q8_0 KV, flash attention, 4 slots unified, layer split `-ts 1,1`.
 
-Two trials per depth, all valid. The server took every rung its window allows, so 113,896 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Battery commit `3f704af` seeds every prompt by depth, so no rung reuses a cached prefix.
+### Notes
+
+- Two trials per depth, all valid.
+- The server took every rung its window allows, so 113,896 tokens is the window, not the limit.
+- Prefill and time to first token are the slowest valid trial at each depth.
+- Battery commit `3f704af` seeds every prompt by depth, so no rung reuses a cached prefix.
 
 Raw result: [data/raw/qwen4-35b-a3b-131k.json](../data/raw/qwen4-35b-a3b-131k.json)
 
@@ -62,13 +67,20 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 Same server as the run above (llama.cpp commit `59b7165`, UD-Q4_K_XL, 131,072 context, q8_0 KV, flash attention, layer split `-ts 1,1`) with `--spec-type draft-mtp --spec-draft-n-max 2`. The GGUF is the 3 December file with the MTP head inside it. Battery commit `3f704af`, two trials per depth.
 
-Decode gains grow with depth, from +8% at 520 tokens to +27% at 113,896 (70.2 against 55.1 tok/s). Mean draft acceptance was 50.6%. From 8K up, prefill runs 18% to 21% slower than the run above. The server took every rung its window allows, so 113,896 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Most copy-task trials missed their target length and are dropped. Three copy rungs (512, 32K, 65K) kept one valid trial each.
+### Notes
+
+- Decode gains grow with depth, from +8% at 520 tokens to +27% at 113,896 (70.2 against 55.1 tok/s).
+- Mean draft acceptance was 50.6%.
+- From 8K up, prefill runs 18% to 21% slower than the run above.
+- The server took every rung its window allows, so 113,896 tokens is the window, not the limit.
+- Prefill and time to first token are the slowest valid trial at each depth.
+- Most copy-task trials missed their target length and are dropped. Three copy rungs (512, 32K, 65K) kept one valid trial each.
 
 Raw result: [data/raw/qwen4-35b-a3b-131k-mtp.json](../data/raw/qwen4-35b-a3b-131k-mtp.json)
 
-## Quality
+## Battery results
 
-Top coder, weak formatting. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md).
+[Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-ud-q4kxl.md).
 
 ---
 

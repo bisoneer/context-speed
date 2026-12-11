@@ -35,9 +35,16 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 ### Setup
 
-TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) on one card of badger-003 (GPU 1, 275 W cap), FITQ 3.20 bpw, 196,608 context, DFlash2 drafter, int8 KV, thinking off, temperature 0, one stream. The wrapped `ctxspeed` leg ([scripts/ctxspeed_robust.py](../scripts/ctxspeed_robust.py), seed 42, cap 1,024), two trials per depth, battery commit `3f704af`. Run 2026-12-10 with the stock build on the other card at the same time.
+TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`) on one card (275 W cap), FITQ 3.20 bpw, 196,608 context, DFlash2 drafter, int8 KV, thinking off, temperature 0, one stream. The wrapped `ctxspeed` leg ([scripts/ctxspeed_robust.py](../scripts/ctxspeed_robust.py), seed 42, cap 1,024), two trials per depth, battery commit `3f704af`. Ran at the same time as the stock build on the other card.
 
-22 of 24 trials were valid. The two invalid ones are the same on every run here: the 512-token prose trial landed 13.3% over its target length and the 512-token copy trial 10.5% over, so the 512 point is a single trial. Prefill and time to first token are the slowest valid trial at each depth. Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off. Cause not confirmed. The server took every rung its window allows, so 195,071 tokens is the window, not the limit. Against the stock build on the other card, Spellbreaker's prose decode is 1.3% to 4.5% lower at every depth except 131K, where it is 4.0% higher (147.8 against 150.2 tok/s at 195K). Two trials per depth, so read that as a tie with a small lean to stock. The DFlash2 drafter was trained on stock Qwen4.
+### Notes
+
+- 22 of 24 trials were valid. The two invalid trials are the 512-token prose trial (13.3% over its target length) and the 512-token copy trial (10.5% over), so the 512 point is a single trial.
+- Prefill and time to first token are the slowest valid trial at each depth.
+- Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off.
+- The server took every rung its window allows, so 195,071 tokens is the window, not the limit.
+- Against the stock build on the other card, prose decode is 1.3% to 4.5% lower at every depth except 131K, where it is 4.0% higher (147.8 against 150.2 tok/s at 195K). Two trials per depth.
+- The DFlash2 drafter was trained on stock Qwen4.
 
 Raw result: [data/raw/qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-196k-3080.json](../data/raw/qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-196k-3080.json)
 
@@ -69,15 +76,36 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 ### Setup
 
-Same server, card and settings as the DFlash2 run on this page with the drafter off (`--no-drafts`). Run 2026-12-10 with the stock build on the other card at the same time.
+Same server, card and settings as the DFlash2 run on this page with the drafter off (`--no-drafts`). Ran at the same time as the stock build on the other card.
 
-22 of 24 trials were valid. The two invalid ones are the same on every run here: the 512-token prose trial landed 13.3% over its target length and the 512-token copy trial 10.5% over, so the 512 point is a single trial. Prefill and time to first token are the slowest valid trial at each depth. Prefill falls from about 5,400 to about 2,800 tok/s between 8K and 32K with the drafter on, and from about 5,400 to about 2,600 between 65K and 131K with it off. Cause not confirmed. The server took every rung its window allows, so 195,071 tokens is the window, not the limit. Against stock without a drafter, Spellbreaker is 2.2% to 2.5% lower at every depth (115.6 against 118.2 tok/s at 195K), so most of the gap is in the weights, not the drafter. The drafter adds +23% to +40% (159.3 against 125.2 tok/s at 8K, 147.8 against 115.6 at 195K, +28%).
+### Notes
+
+- 22 of 24 trials were valid. The two invalid trials are the 512-token prose trial (13.3% over its target length) and the 512-token copy trial (10.5% over), so the 512 point is a single trial.
+- Prefill and time to first token are the slowest valid trial at each depth.
+- The server took every rung its window allows, so 195,071 tokens is the window, not the limit.
+- Against stock without a drafter, prose decode is 2.2% to 2.5% lower at every depth (115.6 against 118.2 tok/s at 195K).
+- The drafter adds +23% to +40% (159.3 against 125.2 tok/s at 8K, 147.8 against 115.6 at 195K, +28%).
 
 Raw result: [data/raw/qwen4-35b-a3b-spellbreaker-fitq-3.20-nodraft-196k-3080.json](../data/raw/qwen4-35b-a3b-spellbreaker-fitq-3.20-nodraft-196k-3080.json)
 
-## Quality
+## Battery results
 
-Battery run on 2× RTX 3080 (131K window, one server per card, thinking on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-spellbreaker-fitq.md). Fast and strong on knowledge and code (MATH-500 92.6%, HumanEval+ 95.1%, MMLU 86.8%), refuses 0 of 20 harmful prompts, 39.3% on IFBench with a quarter of items cut off at the cap, and 33 of 175 LiveCodeBench problems looped to the cap. Those runs used a different window and card count than the speed rows here, so treat the two as separate tests. The [Spellbreaker](https://spellbreak.ai/) uncensored edit of Qwen4-35B-A3B ([benthecarman/Qwen4-35B-A3B-uncensored](https://huggingface.co/benthecarman/Qwen4-35B-A3B-uncensored)) converted to FITQ 3.20 bpw with [Morrowmake](https://huggingface.co/Morrowmake)'s [fitq](https://github.com/Morrowmake/fitq) with a heuristic width map and no sensitivity pass, so its bit allocation differs from the stock FITQ build. A 45-prompt refusal probe (15 harmful, 15 edgy, 15 benign, first 200 characters of each reply) found 0 refusals, which the battery refusal leg later confirmed (0 of 20 harmful refused). The conversion is published as [bisoneer/Qwen4-35B-A3B-Spellbreaker-FITQ-3.20bpw](https://huggingface.co/bisoneer/Qwen4-35B-A3B-Spellbreaker-FITQ-3.20bpw) (the `model.fitq` here matches its SHA-256, `1e82332f3c09db19ff9bbbe62ec367334ca4f167e74fb429a22f44c465e47176`). Stock for comparison: [Qwen4-35B-A3B FITQ on 1× RTX 3080](qwen4-35b-a3b-fitq-rtx-3080.md).
+Battery run on 2× RTX 3080 (131K window, one server per card, thinking on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-spellbreaker-fitq.md).
+
+- MATH-500 92.6%, HumanEval+ 95.1%, MMLU 86.8%
+- Refused 0 of 20 harmful prompts
+- IFBench 39.3%, with a quarter of items cut off at the cap
+- 33 of 175 LiveCodeBench problems looped to the cap
+
+Those runs used a different window and card count than the speed rows here, so they are separate tests.
+
+## Model
+
+The [Spellbreaker](https://spellbreak.ai/) uncensored edit of Qwen4-35B-A3B ([benthecarman/Qwen4-35B-A3B-uncensored](https://huggingface.co/benthecarman/Qwen4-35B-A3B-uncensored)), converted to FITQ 3.20 bpw with [Morrowmake](https://huggingface.co/Morrowmake)'s [fitq](https://github.com/Morrowmake/fitq) using a heuristic width map and no sensitivity pass, so its bit allocation differs from the stock FITQ build. Published as [bisoneer/Qwen4-35B-A3B-Spellbreaker-FITQ-3.20bpw](https://huggingface.co/bisoneer/Qwen4-35B-A3B-Spellbreaker-FITQ-3.20bpw). A 45-prompt refusal probe (15 harmful, 15 edgy, 15 benign, first 200 characters of each reply) found 0 refusals, which the battery refusal leg later confirmed (0 of 20 harmful refused). The `model.fitq` used here matches the published SHA-256, `1e82332f3c09db19ff9bbbe62ec367334ca4f167e74fb429a22f44c465e47176`.
+
+## Related
+
+Stock for comparison: [Qwen4-35B-A3B FITQ on 1× RTX 3080](qwen4-35b-a3b-fitq-rtx-3080.md).
 
 ---
 

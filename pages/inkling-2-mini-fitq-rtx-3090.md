@@ -38,13 +38,17 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 TensorFold `420bd93-sm86`, FITQ 2.89 bpw, 524,288 context, DFlash2 drafter, int8 KV, 0.25 GiB prompt cache, one stream, thinking off, temperature 0. Stock `ctxspeed` leg (seed 42, cap 1,024), two trials per depth. The model takes 20.2 GiB, which leaves 1.6 GiB free at this window.
 
-A 1,048,576 window ran out of memory on load, so 512K is the largest window that fits on this card. The server took every rung its window allows, so 505K is the window, not the limit. 27 of 28 trials were valid (the 512-token prose trial 1 ran long and was dropped).
+### Notes
+
+- A 1,048,576 window ran out of memory on load, so 512K is the largest window that fits on this card.
+- The server took every rung its window allows, so 505K tokens is the window, not the limit.
+- 27 of 28 trials were valid (the 512-token prose trial 1 ran long and was dropped).
 
 Raw result: [data/raw/inkling-2-mini-fitq-512k.json](../data/raw/inkling-2-mini-fitq-512k.json)
 
-## Quality
+## Battery results
 
-Good coder, loops often. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md).
+[Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/inkling-2-mini-fitq.md).
 
 ---
 

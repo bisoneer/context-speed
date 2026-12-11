@@ -32,15 +32,20 @@ The copy task asks the model to repeat a passage from the prompt, so a drafter c
 
 ### Setup
 
-Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile, IQ3_XXS (GSQ-RCO) 75.8 GB pack, 131,072 context, DFlash2 (`--spec 6`, `--draft-conf 0.35`), int8 KV with 32,768 resident, layer split auto. Runner at `local-model-battery` commit `3f704af`, run 2026-12-07.
+Strata 0.1.57 (CUDA 13), `iq3_xxs-128k` launch profile, IQ3_XXS (GSQ-RCO) 75.8 GB pack, 131,072 context, DFlash2 (`--spec 6`, `--draft-conf 0.35`), int8 KV with 32,768 resident, layer split auto. Runner at `local-model-battery` commit `3f704af`.
 
-Two trials per depth, all valid. The server took every rung its window allows, so 115,606 tokens is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Battery commit `3f704af` seeds every prompt by depth, so no rung reuses a cached prefix.
+### Notes
+
+- Two trials per depth, all valid.
+- The server took every rung its window allows, so 115,606 tokens is the window, not the limit.
+- Prefill and time to first token are the slowest valid trial at each depth.
+- Battery commit `3f704af` seeds every prompt by depth, so no rung reuses a cached prefix.
 
 Raw result: [data/raw/qwen3.8-flash-next-iq3xxs-131k.json](../data/raw/qwen3.8-flash-next-iq3xxs-131k.json)
 
-## Quality
+## Battery results
 
-Strong reasoning, weak IFBench. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen3.8-flash-next-gsq-rco.md).
+IFBench was its weak score. [Full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen3.8-flash-next-gsq-rco.md).
 
 ---
 
