@@ -32,6 +32,25 @@ PAGES = [
         }],
     },
     {
+        "slug": "qwen4-35b-a3b-spellbreaker-fitq-rtx-3090",
+        "title": "Qwen4-35B-A3B Spellbreaker, FITQ 3.20 bpw on RTX 3090",
+        "gpu": GPU_3090,
+        "quality": "Battery run on 2× RTX 3080 (131K window, one server per card, thinking on): [full results](https://github.com/bisoneer/local-benchmarks/blob/main/models/qwen4-35b-a3b-spellbreaker-fitq.md). "
+                   "Fast and strong on knowledge and code (MATH-500 92.6%, HumanEval+ 95.1%, MMLU 86.8%), refuses 0 of 20 harmful prompts, 39.3% on IFBench with a quarter of items cut off at the cap, and 33 of 175 LiveCodeBench problems looped to the cap. "
+                   "The battery ran at 131K on a different card and this speed run at 524K on the 3090, so they are separate tests. "
+                   "The [Spellbreaker](https://spellbreak.ai/) uncensored edit of Qwen4-35B-A3B "
+                   "([benthecarman/Qwen4-35B-A3B-uncensored](https://huggingface.co/benthecarman/Qwen4-35B-A3B-uncensored)) converted to FITQ 3.20 bpw "
+                   "with [Morrowmake](https://huggingface.co/Morrowmake)'s [fitq](https://github.com/Morrowmake/fitq), published as [bisoneer/Qwen4-35B-A3B-Spellbreaker-FITQ-3.20bpw](https://huggingface.co/bisoneer/Qwen4-35B-A3B-Spellbreaker-FITQ-3.20bpw) (downloaded for this run, SHA-256 `1e82332f…e47176`, the same file the 3080 runs used). "
+                   "Stock for comparison: [Qwen4-35B-A3B FITQ on RTX 3090](qwen4-35b-a3b-fitq-rtx-3090.md). Same model on a card with less memory: [Spellbreaker on 1× RTX 3080](qwen4-35b-a3b-spellbreaker-fitq-rtx-3080.md).",
+        "runs": [{
+            "run": "qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-512k",
+            "label": "524K window",
+            "setup": "TensorFold 1.3.10 (`tensorfold-fitq:2866350-sm86`), FITQ 3.20 bpw, 524,288 context, DFlash2 drafter (stock Qwen4 drafter), int8 KV, 0.25 GiB prompt cache, one stream, thinking off, temperature 0. The wrapped `ctxspeed` leg ([scripts/ctxspeed_robust.py](../scripts/ctxspeed_robust.py), seed 42, cap 1,024), same corpus (items hash `2ab9eec324f3fdfe`), wrapper and server settings as the stock run on this card. Prompt lengths differ from the stock run's by up to 3% at the same depth. Run 2026-12-10 on badger-001.",
+            "notes": "Four trials per depth from 8K up, all 48 valid. The 512-token point comes from a separate two-trial run with one valid trial per task: the other trial landed 13.3% over its target length (prose) or 10.5% over (copy), the same two prompts that fail on both Spellbreaker runs on the 3080. A four-trial run that includes 512 stops at that depth, because a trial landed 10.5% under target and the runner treats that as truncation, so the 512 point is a single trial and the retention column is measured against it. It reads high (199 tok/s against 187 for stock at 512), so retention here looks lower than stock's. Compare tok/s, not percentages. The server took every rung its window allows, so 507K is the window, not the limit. Prefill and time to first token are the slowest valid trial at each depth. Against the stock build on the same card, Spellbreaker's prose decode is 0.9% to 4.2% lower from 32K up and level at 8K (169.7 against 169.4 tok/s), and 144.2 against 147.2 tok/s at 507K (-2.0%). Copy is 0.8% to 4.5% lower. Pooled decode is 234.2 tok/s against 234.9. Time to first token matches stock at every depth (258 s at 507K). The DFlash2 drafter was trained on stock Qwen4.",
+            "raw": "qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-512k.json",
+        }],
+    },
+    {
         "slug": "inkling-2-mini-fitq-rtx-3090",
         "title": "Inkling 2 Mini, FITQ 2.89 bpw on RTX 3090",
         "gpu": GPU_3090,
@@ -170,7 +189,7 @@ PAGES = [
                    "with [Morrowmake](https://huggingface.co/Morrowmake)'s [fitq](https://github.com/Morrowmake/fitq) "
                    "with a heuristic width map and no sensitivity pass, so its bit allocation differs from the stock FITQ build. "
                    "A 45-prompt refusal probe (15 harmful, 15 edgy, 15 benign, first 200 characters of each reply) found 0 refusals, "
-                   "which the battery refusal leg later confirmed (0 of 20 harmful refused). The FITQ conversion tested here is not published, so these rows cannot be reproduced from a download. Stock for comparison: [Qwen4-35B-A3B FITQ on 1× RTX 3080](qwen4-35b-a3b-fitq-rtx-3080.md).",
+                   "which the battery refusal leg later confirmed (0 of 20 harmful refused). The conversion is published as [bisoneer/Qwen4-35B-A3B-Spellbreaker-FITQ-3.20bpw](https://huggingface.co/bisoneer/Qwen4-35B-A3B-Spellbreaker-FITQ-3.20bpw) (the `model.fitq` here matches its SHA-256, `1e82332f3c09db19ff9bbbe62ec367334ca4f167e74fb429a22f44c465e47176`). Stock for comparison: [Qwen4-35B-A3B FITQ on 1× RTX 3080](qwen4-35b-a3b-fitq-rtx-3080.md).",
         "runs": [{
             "run": "qwen4-35b-a3b-spellbreaker-fitq-3.20-dflash2-196k-3080",
             "label": "196K window, DFlash2 drafter",
